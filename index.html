@@ -403,12 +403,22 @@
   .samplelink-note{font-size:11.5px;color:var(--quiet);line-height:1.5;margin-top:6px}
   .swatchcard .samplelinks{margin-top:8px}
 
-  /* 공식 브랜드 샘플·카탈로그 모음 (정적 <a href> 카드 — 앱 웹뷰에서도 바로 열림) */
-  .samplecollection{margin-top:18px}
-  .samplecollection h2{font-size:15.5px;font-weight:800;letter-spacing:-.01em}
-  .samplecollection .sub{font-size:12.5px;color:var(--quiet);line-height:1.55;margin-top:4px}
-  .samplecollection .samplelinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:12px}
-  .samplecollection .samplelink{justify-content:flex-start;text-align:left;min-height:48px;line-height:1.35}
+  /* ── 모바일 아코디언 접힘 (01 고객·현장 · 02 집 조건) ── */
+  .setup-titlerow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .setup-titlerow h2{min-width:0}
+  .fold-btn{
+    display:none;align-items:center;justify-content:center;gap:4px;flex:none;
+    min-height:44px;padding:0 13px;border-radius:999px;white-space:nowrap;
+    background:var(--fill-2);border:1.5px solid var(--ctl-line);
+    font-size:12.5px;font-weight:800;color:var(--text);
+    transition:transform .12s ease-out,background .15s ease,border-color .15s ease;
+  }
+  .fold-btn:active{transform:scale(.97)}
+  .setup.open .fold-btn{background:var(--key);border-color:var(--key);color:var(--on-key)}
+  .m-hint{font-size:12px;font-weight:600;color:var(--quiet);letter-spacing:-.01em}
+  .cust-summary{display:none;font-size:12.5px;font-weight:700;color:var(--text);line-height:1.45;margin-top:2px;overflow-wrap:anywhere}
+  .cond-summary{display:none;font-size:12.5px;font-weight:700;color:var(--text);line-height:1.45;margin-top:2px}
+  .bb-left .bl #bbCount{color:#FBF5E9;font-weight:800}
 
   /* 가로×세로 공간 입력 */
   .roomlist{display:flex;flex-direction:column;gap:8px}
@@ -535,6 +545,21 @@
   }
   @media (max-width:979px){
     .col-side{display:none}
+    /* 01·02 단계: 모바일 기본 접힘 + 요약 바 */
+    .setup-head{margin-bottom:0}
+    .setup.open .setup-head{margin-bottom:14px}
+    .setup-head h2{font-size:16px;gap:5px}
+    .m-hint{font-size:11px}
+    .fold-btn{display:inline-flex;padding:0 11px;font-size:12px}
+    .setup .fold-desc{display:none}
+    .setup .foldbody{display:none}
+    .setup.open .foldbody{display:block}
+    .cond-summary{display:block}
+    .cust-summary.has{display:block}
+    /* 03 공정 카테고리 탭: 한눈에 보이는 3열 그리드 */
+    .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:2px 0 14px}
+    .tab{width:100%;min-width:0;min-height:44px;padding:4px 6px;border-radius:12px;font-size:12.5px;line-height:1.25;white-space:normal;text-align:center;justify-content:center;flex-wrap:wrap;gap:3px 4px}
+    .tab .cnt{min-width:16px;height:16px;font-size:10.5px}
   }
 
   /* ── 견적서 시트 ── */
@@ -639,9 +664,14 @@
 
   <section class="card setup cust-setup" id="secCust" aria-label="고객·현장 정보">
     <div class="setup-head">
-      <h2><span class="hnum">01</span>고객·현장 정보</h2>
-      <p>성함·연락처·지역·현장 주소는 모두 선택 입력이며, 적어 두면 견적서 텍스트와 문자·메일 본문 맨 위에 그대로 들어갑니다.</p>
+      <div class="setup-titlerow">
+        <h2><span class="hnum">01</span>고객·현장 정보<span class="m-hint mobile-only" id="custHint">(선택 입력)</span></h2>
+        <button type="button" class="fold-btn" data-act="fold-toggle" data-target="secCust" data-label="열기" aria-expanded="false" aria-controls="custFold"><span class="fold-lbl">열기</span> <span class="fold-arrow" aria-hidden="true">▾</span></button>
+      </div>
+      <p class="fold-desc">성함·연락처·지역·현장 주소는 모두 선택 입력이며, 적어 두면 견적서 텍스트와 문자·메일 본문 맨 위에 그대로 들어갑니다.</p>
+      <p class="cust-summary" id="custSummary"></p>
     </div>
+    <div class="foldbody" id="custFold">
     <div class="custform">
       <div class="custrow">
         <label for="siteName">성함</label>
@@ -674,13 +704,19 @@
         <input class="inp" type="text" id="siteAddr" data-bind="cust" data-field="addr" placeholder="예) 효천시티프라디움 102동 또는 전체 도로명 주소" autocomplete="street-address">
       </div>
     </div>
+    </div>
   </section>
 
   <section class="card setup" id="secCond" aria-label="집 조건 설정">
     <div class="setup-head">
-      <h2><span class="hnum">02</span>집 조건</h2>
-      <p>조건을 바꾸면 담은 공정의 면적과 공사에 필요한 공통 작업비가 바로 다시 계산됩니다.</p>
+      <div class="setup-titlerow">
+        <h2><span class="hnum">02</span>집 조건</h2>
+        <button type="button" class="fold-btn" data-act="fold-toggle" data-target="secCond" data-label="조건 변경" aria-expanded="false" aria-controls="condFold"><span class="fold-lbl">조건 변경</span> <span class="fold-arrow" aria-hidden="true">▾</span></button>
+      </div>
+      <p class="fold-desc">조건을 바꾸면 담은 공정의 면적과 공사에 필요한 공통 작업비가 바로 다시 계산됩니다.</p>
+      <p class="cond-summary" id="condSummary">아파트 · 공급 25평 · 공실 · 광주 시내</p>
     </div>
+    <div class="foldbody" id="condFold">
     <div class="set-grid">
       <div class="set-row">
         <span class="set-label" id="lbl-space">공간 구분</span>
@@ -739,6 +775,7 @@
         <p class="set-note" id="regionNote"></p>
       </div>
     </div>
+    </div>
   </section>
 
   <div class="layout">
@@ -768,21 +805,6 @@
     </aside>
   </div>
 
-  <section class="card samplecollection" aria-label="공식 브랜드 샘플·카탈로그 모음">
-    <h2>공식 브랜드 샘플·카탈로그 모음</h2>
-    <p class="sub">도배·바닥·필름·싱크대·창호 자재의 공식 제품 페이지입니다. 누르면 바로 이동합니다.</p>
-    <div class="samplelinks">
-      <a class="samplelink" href="https://www.lxzin.com/zin/category/a070000?mcate=a070600" rel="noopener noreferrer">🔗 LX 지인 합지벽지 (휘앙세 93)</a>
-      <a class="samplelink" href="https://www.lxzin.com/zin/category/a070000?mcate=a070300" rel="noopener noreferrer">🔗 LX 지인 실크벽지 (베스띠·디아망)</a>
-      <a class="samplelink" href="https://www.kccglass.co.kr/products/floor/residentialFlooring.do" rel="noopener noreferrer">🔗 KCC글라스 주거용 바닥재 (장판·강마루)</a>
-      <a class="samplelink" href="https://www.lxzin.com/zin/category/a060000" rel="noopener noreferrer">🔗 LX 지인 바닥재 (주거)</a>
-      <a class="samplelink" href="https://samsungfilm.co.kr/goods_list.html?cate=all" rel="noopener noreferrer">🔗 삼성인테리어필름 공식 제품 컬렉션</a>
-      <a class="samplelink" href="https://yerim.net/kor/products/products-list.html?depth1=3&amp;depth2=507" rel="noopener noreferrer">🔗 예림보드 럭스MR 도어재</a>
-      <a class="samplelink" href="https://www.kccworld.co.kr/materials/window/general.do" rel="noopener noreferrer">🔗 KCC 창호 제품 소개</a>
-      <a class="samplelink" href="https://www.lxzin.com/zin/category/a010000" rel="noopener noreferrer">🔗 LX 지인 창호</a>
-    </div>
-  </section>
-
   <footer class="brandfoot" aria-label="꿈IN방 인테리어 브랜드 정보">
     <h2>꿈IN방 인테리어</h2>
     <p class="bl-note">2015년 개업 11년 차 직영 · 광주 남구 월광길 1 본점<br>시공 사례·상담 안내는 아래 링크에서 바로 확인하세요.</p>
@@ -794,9 +816,9 @@
   </footer>
 </div>
 
-<div class="bottombar mobile-only">
+<div class="bottombar mobile-only" aria-label="담은 견적 요약">
   <div class="bb-left">
-    <span class="bl">공급가액 · 부가세 별도</span>
+    <span class="bl">담은 <span id="bbCount">0</span>개 · 공급가액 · 부가세 별도</span>
     <b id="bbTotal">0원</b>
     <span class="bv" id="bbVat">부가세 포함 0원</span>
   </div>
@@ -2104,6 +2126,34 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     }
   }
+  function setFold(targetId, open){
+    var sec = byId(targetId);
+    if(!sec) return;
+    if(sec.classList) sec.classList.toggle('open', !!open);
+    var btn = sec.querySelector ? sec.querySelector('.fold-btn') : null;
+    if(btn){
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var lbl = btn.querySelector ? btn.querySelector('.fold-lbl') : null;
+      if(lbl) lbl.textContent = open ? '접기' : (btn.getAttribute('data-label') || '열기');
+      var ar = btn.querySelector ? btn.querySelector('.fold-arrow') : null;
+      if(ar) ar.textContent = open ? '▴' : '▾';
+    }
+  }
+  function updateCustSummary(){
+    var c = state.customer || {};
+    var parts = [];
+    ['name','phone','region','addr'].forEach(function(k){
+      var s = String(c[k] || '').trim();
+      if(s) parts.push(s);
+    });
+    var el = byId('custSummary');
+    if(el){
+      el.textContent = parts.join(' · ');
+      if(el.classList) el.classList.toggle('has', parts.length > 0);
+    }
+    var hint = byId('custHint');
+    if(hint) hint.textContent = parts.length ? '' : '(선택 입력)';
+  }
   function syncCustomerInputs(){
     var c = state.customer || {};
     var pairs = [['siteName','name'],['sitePhone','phone'],['siteAddr','addr'],['siteRegion','region'],['custName','name'],['custPhone','phone'],['custWhen','when']];
@@ -2111,6 +2161,7 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
       var el = byId(p[0]);
       if(el && el.value !== (c[p[1]] || '')) el.value = c[p[1]] || '';
     });
+    updateCustSummary();
   }
   function syncSetup(){
     setSeg('space', state.space);
@@ -2130,6 +2181,8 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
     $('#regionNote').textContent = state.region === 'jeonnam'
       ? '인접 전남(광양·나주·화순·담양 등) — 시외 출장·자재 운반비가 실비 기준으로 별도 안내됩니다.'
       : '광주 시내(남·서·북·광산·동구) — 시내 출장·자재 운반비는 별도로 추가되지 않습니다.';
+    var csum = byId('condSummary');
+    if(csum) csum.textContent = spaceLabel() + ' · ' + areaWord() + ' ' + state.area + '평 · ' + resideLabel() + ' · ' + regionLabel();
   }
 
   /* ────────────────────────────── 렌더 : 카탈로그 부품 ────────────────────────────── */
@@ -2820,6 +2873,8 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
         '</div>';
     }
 
+    var bbc = byId('bbCount');
+    if(bbc) bbc.textContent = String(res.lines.length);
     $('#bbTotal').textContent = won(res.supply);
     $('#bbVat').textContent = '부가세 포함 ' + won(res.total);
 
@@ -3011,8 +3066,16 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
 
     if(act === 'tab'){ state.tab = el.getAttribute('data-tab'); renderCatalog(); renderTabs(); return; }
     if(act === 'goto'){
-      var tg = byId(el.getAttribute('data-target'));
+      var tgId = el.getAttribute('data-target');
+      var tg = byId(tgId);
+      if(tgId === 'secCust' || tgId === 'secCond') setFold(tgId, true);
       if(tg && tg.scrollIntoView){ try{ tg.scrollIntoView({behavior:'smooth', block:'start'}); }catch(err){ tg.scrollIntoView(); } }
+      return;
+    }
+    if(act === 'fold-toggle'){
+      var fId = el.getAttribute('data-target');
+      var fSec = byId(fId);
+      if(fSec) setFold(fId, !(fSec.classList && fSec.classList.contains('open')));
       return;
     }
     if(act === 'quote-step'){ openSheet(); return; }
