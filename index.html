@@ -809,8 +809,8 @@
     <h2>꿈IN방 인테리어</h2>
     <p class="bl-note">2015년 개업 11년 차 직영 · 광주 남구 월광길 1 본점<br>시공 사례·상담 안내는 아래 링크에서 바로 확인하세요.</p>
     <div class="footlinks">
-      <a class="footlink ig" href="https://www.instagram.com/dreaminroom.interior" rel="noopener">인스타그램 ↗</a>
-      <a class="footlink blog" href="https://blog.naver.com/gjsrlfdl" rel="noopener">네이버 블로그 ↗</a>
+      <a class="footlink ig" href="https://www.instagram.com/dreaminroom.interior" target="_blank" rel="noopener noreferrer">인스타그램 ↗</a>
+      <a class="footlink blog" href="https://blog.naver.com/gjsrlfdl" target="_blank" rel="noopener noreferrer">네이버 블로그 ↗</a>
     </div>
     <p class="fine">이 계산기는 예상 금액을 안내하는 셀프 견적 도구이며, 현장 상태(철거 범위·바닥 상태·엘리베이터 유무 등) 확인 후 최종 견적이 확정됩니다. 모든 금액은 부가세 별도 기준입니다.</p>
   </footer>
@@ -2231,7 +2231,7 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
     if(!L.length) return '';
     var multi = L.length > 1;
     return '<div class="samplelinks">' + L.map(function(x){
-      return '<a class="samplelink" href="' + x.url + '" rel="noopener noreferrer" aria-label="🔗 샘플·카탈로그 보기 — ' + esc(x.name) + '">🔗 샘플·카탈로그 보기' + (multi ? ' (' + esc(x.short || x.name) + ')' : '') + '</a>';
+      return '<a class="samplelink" href="' + x.url + '" target="_blank" rel="noopener noreferrer" aria-label="🔗 샘플·카탈로그 보기 — ' + esc(x.name) + '">🔗 샘플·카탈로그 보기' + (multi ? ' (' + esc(x.short || x.name) + ')' : '') + '</a>';
     }).join('') + '</div>' +
     '<p class="samplelink-note">' + L.map(function(x){ return esc(x.name); }).join(' · ') + ' 공식 페이지로 이동합니다.</p>';
   }
