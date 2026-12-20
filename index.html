@@ -354,6 +354,12 @@
   .fanopt .fp{font-size:12.5px;font-weight:800;color:var(--accent);margin-top:2px}
   .fanopt.on .fm,.fanopt.on .fp{color:var(--on-key)}
   .fanopt.on .fm{opacity:.9}
+  /* 부분 샷시 — 위치별 개별 수량 스테퍼 */
+  .wpitem .wp-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+  .wpitem .wpstep{background:var(--fill);border-radius:12px;padding:2px}
+  .wpitem.on .wpstep{background:color-mix(in srgb, var(--on-key) 18%, transparent)}
+  .wpitem .wpstep .step{width:40px;height:40px}
+  .wpitem .wp-amt{font-size:14.5px;font-weight:800;white-space:nowrap}
 
   /* 2단·3단 비교 선택 카드 (욕실 젠다이 · 싱크볼·수전 업그레이드) */
   .cmp-list{display:flex;flex-direction:column;gap:8px}
@@ -918,7 +924,7 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
     shoecab:{cat:'entry', name:'현관 신발장', sub:'2.4m 기준 · 제작·설치 포함 · 하부 띄움 + 센서 간접조명은 별도 항목'},
     entryLight:{cat:'entry', name:'신발장 하부 띄움 + 센서 간접조명', sub:'1곳 150,000원 · 신발장 하부를 띄워 센서 간접조명 설치'},
     windowFull:{cat:'entry', name:'전체 샷시 교체', sub:'KCC / LX(지인) · 공급 평수 연동 · 24T 로이복층 실속 / 고급형 선택'},
-    windowPart:{cat:'entry', name:'부분 샷시 교체', sub:'거실 분합창 · 방 창 · 발코니 창 · 주방 창 — 개소별 선택'},
+    windowPart:{cat:'entry', name:'부분 샷시 교체', sub:'거실 분합창 · 방 창 · 발코니 창 · 주방 창 — 위치별 개수 선택'},
     livingLight:{cat:'elec', name:'메인 거실등', sub:'LED 거실등 · 설치 포함'},
     downlight:{cat:'elec', name:'매립등 (다운라이트)', sub:'개당 · 교체 설치 포함'},
     coveLight:{cat:'elec', name:'커튼박스 간접조명', sub:'1개소 250,000원 · 추가 1개소당 +100,000원'},
@@ -1195,6 +1201,7 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
     {v:'kitchen', label:'주방·다용도실 창',         size:'약 1,200×1,100mm', price:850000,  desc:'단창·이중창 사양에 따라 조정'}
   ];
   var WINDOW_PART_NOTE = '철거·실리콘 마감 포함 · 사다리차·양중비는 층수·단지 여건에 따라 실비 별도(약 15~30만 원선)';
+  var WINDOW_PART_MAX = 10; /* 위치별 최대 개소 수 */
 
   /* 실링팬 — 용도·사이즈별 모델 (루씨에어 실제 모델명, 웹 검색 확인) */
   var FAN_MODELS = [
@@ -1232,7 +1239,6 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
     entryTile:{min:1, step:1, max:2},
     entryLight:{min:1, step:1, max:2},
     windowFull:{min:10, step:1, max:80},
-    windowPart:{min:1, step:1, max:10},
     livingLight:{min:1, step:1, max:5},
     downlight:{min:1, step:1, max:40},
     coveLight:{min:1, step:1, max:6},
@@ -1294,7 +1300,7 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
       entryTile:{opt:'t300300', qty:1},
       entryLight:{qty:1},
       windowFull:{opt:'basic', brand:'kcc', qty:25},
-      windowPart:{opt:'living', qty:1},
+      windowPart:{opt:'living', qty:1, counts:{living:1, roomBig:0, room:0, balcony:0, kitchen:0}},
       livingLight:{qty:1},
       downlight:{qty:10},
       coveLight:{qty:1},
@@ -1319,6 +1325,45 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
   function optOf(list, v){
     for(var i = 0; i < list.length; i++){ if(list[i].v === v) return list[i]; }
     return list[0];
+  }
+  /* 부분 샷시 — 위치별 개수(counts) 정규화·호환 헬퍼.
+     구버전 저장 상태(counts 없음 · opt/qty만 있음)도 안전하게 초기화한다. */
+  function wpCounts(st){
+    if(!st || typeof st !== 'object') st = {};
+    if(!st.counts || typeof st.counts !== 'object'){
+      var oldOpt = st.opt, oldQty = Math.round(Number(st.qty) || 0);
+      st.counts = {};
+      WINDOW_PARTS.forEach(function(p){ st.counts[p.v] = 0; });
+      if(oldOpt && Object.prototype.hasOwnProperty.call(st.counts, oldOpt) && oldQty > 0){
+        st.counts[oldOpt] = (oldQty > WINDOW_PART_MAX) ? WINDOW_PART_MAX : oldQty;
+      } else {
+        st.counts[WINDOW_PARTS[0].v] = 1;
+      }
+    }
+    WINDOW_PARTS.forEach(function(p){
+      var c = Math.round(Number(st.counts[p.v]) || 0);
+      if(c < 0) c = 0;
+      if(c > WINDOW_PART_MAX) c = WINDOW_PART_MAX;
+      st.counts[p.v] = c;
+    });
+    return st.counts;
+  }
+  function wpSum(counts){
+    var s = 0;
+    WINDOW_PARTS.forEach(function(p){ s += (counts && counts[p.v]) || 0; });
+    return s;
+  }
+  function wpSync(st){
+    var cnts = wpCounts(st), s = 0, first = '';
+    WINDOW_PARTS.forEach(function(p){ if(cnts[p.v] > 0){ s += cnts[p.v]; if(!first) first = p.v; } });
+    st.qty = s;
+    st.opt = first || WINDOW_PARTS[0].v;
+    return s;
+  }
+  function wpSelected(cnts){
+    var out = [];
+    WINDOW_PARTS.forEach(function(p){ if(cnts[p.v] > 0) out.push({p:p, c:cnts[p.v]}); });
+    return out;
   }
   function roundQty(q){ return Math.round(q * 10) / 10; }
   function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
@@ -1881,17 +1926,22 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
       }
 
       case 'windowPart': {
-        var wp = optOf(WINDOW_PARTS, st.opt);
-        q = st.qty;
-        amount = q * wp.price;
-        optLabel = wp.label + ' · ' + wp.size;
-        unitLine = '개소당 ' + won(wp.price) + ' · 자재·시공비 포함';
-        qtyText = q + '개소';
-        details = [
-          wp.size + ' · ' + wp.desc,
-          WINDOW_PART_NOTE,
-          WINDOW_NOTICE
-        ];
+        var wcnt = wpCounts(st);
+        var wsel = wpSelected(wcnt);
+        var wsum = 0;
+        amount = 0;
+        var wparts = [], wdet = [];
+        wsel.forEach(function(it){
+          wsum += it.c;
+          amount += it.c * it.p.price;
+          wparts.push(it.p.label + ' ' + it.c);
+          wdet.push(it.p.label + ' ' + it.c + '개소 × ' + won(it.p.price) + ' = ' + won(it.c * it.p.price) + ' (' + it.p.size + ')');
+        });
+        q = wsum;
+        optLabel = wparts.length ? wparts.join(' · ') : '선택한 위치 없음';
+        unitLine = wsum > 0 ? '위치별 개소 합산 · 자재·시공비 포함' : '위치를 선택해 주세요';
+        qtyText = '총 ' + wsum + '개소';
+        details = wdet.concat([WINDOW_PART_NOTE, WINDOW_NOTICE]);
         break;
       }
     }
@@ -2732,15 +2782,27 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
         '25평 기준 ' + won(25 * wgCur.rate) + ' · 철거·폐기물·실리콘 마감 포함(사다리차·양중비는 층수·단지 여건에 따라 실비 별도, 약 15~30만 원선)<br>' +
         '<b>' + WINDOW_NOTICE + '</b></p>';
     } else if(id === 'windowPart'){
-      body += '<div class="fanlist" role="group" aria-label="부분 샷시 교체 위치">' + WINDOW_PARTS.map(function(p){
-        var on = st.opt === p.v;
-        return '<button type="button" class="fanopt' + (on ? ' on' : '') + '" data-act="opt" data-id="windowPart" data-v="' + p.v + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
-          '<span class="fn">' + p.label + ' · ' + p.size + (on ? ' · 선택' : '') + '</span>' +
+      var wpc = wpCounts(st);
+      var wpTot = wpSum(wpc);
+      body += '<div class="fanlist wplist" role="group" aria-label="부분 샷시 교체 위치별 수량">' + WINDOW_PARTS.map(function(p){
+        var c = wpc[p.v] || 0;
+        var on = c > 0;
+        return '<div class="fanopt wpitem' + (on ? ' on' : '') + '" data-wp="' + p.v + '">' +
+          '<span class="fn">' + p.label + ' · ' + p.size + (on ? ' · ' + c + '개소 선택' : '') + '</span>' +
           '<span class="fm">' + p.desc + '</span>' +
-          '<span class="fp">개소당 ' + won(p.price) + ' · ' + WINDOW_PART_NOTE + '</span>' +
-          '</button>';
+          '<span class="fp">개소당 ' + won(p.price) + '</span>' +
+          '<div class="wp-row">' +
+            '<div class="stepper wpstep">' +
+              '<button type="button" class="step" data-act="wp-minus" data-id="windowPart" data-v="' + p.v + '" aria-label="' + p.label + ' 수량 줄이기"' + (c <= 0 ? ' disabled' : '') + '></button>' +
+              '<span class="qv">' + c + '<small>개소</small></span>' +
+              '<button type="button" class="step plus" data-act="wp-plus" data-id="windowPart" data-v="' + p.v + '" aria-label="' + p.label + ' 수량 늘리기"' + (c >= WINDOW_PART_MAX ? ' disabled' : '') + '></button>' +
+            '</div>' +
+            (on ? '<span class="wp-amt">' + won(c * p.price) + '</span>' : '') +
+          '</div>' +
+          '</div>';
       }).join('') + '</div>';
-      body += '<p class="brk"><b>' + WINDOW_NOTICE + '</b><br>위치·창 크기에 따라 금액이 달라집니다 · 여러 곳은 수량을 올려 담아 주세요.</p>';
+      body += '<p class="brk"><b>' + WINDOW_PART_NOTE + '</b><br>' + WINDOW_NOTICE + '<br>위치마다 − / + 로 개소 수를 정하면 선택한 위치가 합산됩니다' +
+        (wpTot > 0 ? ' · 현재 총 <b>' + wpTot + '개소</b> = <b>' + won(info.amount) + '</b>' : ' · 아직 선택한 위치가 없습니다(담기를 누르면 첫 위치 1개소로 시작합니다).') + '</p>';
     } else if(id === 'filmDoor' || id === 'filmBathDoor' || id === 'filmFridge'){
       body += '<p class="brk">선택 색상: <b>' + filmColorLabel() + '</b> · 위 인기 색상에서 바꾸면 담은 필름 공정과 추가 필름에 모두 적용됩니다.</p>';
       sub = M.sub + ' · 선택 색상 ' + filmColorLabel();
@@ -2783,6 +2845,9 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
     } else if(autoLinked && !state.touched[id]){
       foot = '<div class="p-foot"><span class="autopill">' + areaWord() + ' ' + state.area + '평 기준 자동 반영</span>' + amtBlock + '</div>' +
         '<div class="autoedit"><button type="button" class="linkbtn" data-act="qty-edit" data-id="' + id + '">평수 직접 수정</button></div>';
+    } else if(id === 'windowPart'){
+      var wpFootTot = wpSum(wpCounts(st));
+      foot = '<div class="p-foot"><span class="autopill">' + (wpFootTot > 0 ? '총 ' + wpFootTot + '개소' : '위치 선택 없음') + '</span>' + amtBlock + '</div>';
     } else if(QTY[id]){
       foot = '<div class="p-foot">' + stepperHtml(id) + amtBlock + '</div>' +
         (autoLinked ? '<div class="autoedit"><button type="button" class="linkbtn" data-act="qty-auto" data-id="' + id + '">' + areaWord() + ' ' + state.area + '평 자동 연동으로 되돌리기</button></div>' : '');
@@ -3221,6 +3286,25 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
       renderCatalog(); renderSummaries(); return;
     }
 
+    if(act === 'wp-plus' || act === 'wp-minus'){
+      var wst = state.prod.windowPart;
+      if(!wst || !v) return;
+      var wcnt2 = wpCounts(wst);
+      if(!Object.prototype.hasOwnProperty.call(wcnt2, v)) return;
+      var wcur = wcnt2[v] || 0;
+      var wnv = act === 'wp-plus' ? wcur + 1 : wcur - 1;
+      if(wnv < 0) wnv = 0;
+      if(wnv > WINDOW_PART_MAX) wnv = WINDOW_PART_MAX;
+      if(wnv === wcur) return;
+      wcnt2[v] = wnv;
+      var wnewTot = wpSync(wst);
+      if(wnewTot === 0 && state.cart.windowPart){
+        delete state.cart.windowPart;
+        toast('부분 샷시 위치를 모두 0개소로 내려 견적에서 뺐어요.');
+      }
+      renderCatalog(); renderSummaries(); return;
+    }
+
     if(act === 'qty-plus' || act === 'qty-minus'){
       var st2 = state.prod[id], c = QTY[id];
       if(!st2 || !c) return;
@@ -3239,6 +3323,15 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
 
     if(act === 'add'){
       if(el.disabled) return;
+      if(id === 'windowPart'){
+        var wstAdd = state.prod.windowPart;
+        var wcntAdd = wpCounts(wstAdd);
+        if(wpSum(wcntAdd) === 0){
+          wcntAdd[WINDOW_PARTS[0].v] = 1;
+          wpSync(wstAdd);
+          toast('선택한 위치가 없어 ' + WINDOW_PARTS[0].label + ' 1개소로 담았어요. 위치·수량은 카드에서 바꿀 수 있습니다.');
+        }
+      }
       if(id === 'bathroom' && state.prod.bathroom.qty === 0) return;
       if(id === 'baseboard' && state.prod.baseboard.opt === 'included') return;
       if(id === 'sinkUpgrade' && sinkUpSel(state.prod.sinkUpgrade).unit <= 0) return;
@@ -3337,6 +3430,7 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
   /* ────────────────────────────── 시작 ────────────────────────────── */
   function init(){
     migrateBathState();
+    wpCounts(state.prod.windowPart);
     var lg = $('#brandLogo');
     if(lg && IMG.logo) lg.src = IMG.logo;
     var hp = $('#heroPhoto');
