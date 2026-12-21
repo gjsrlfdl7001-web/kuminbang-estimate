@@ -1601,19 +1601,22 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
     var raw = Math.round(fi.pyeong * unit * (1 + fi.pct));
     var amount = floorCalcAmount(fi, unit);
     var corrected = amount > raw;
+    var o = {range:'', pct:0, corrected:corrected, reason:'', text:''};
     if(fi.pct === 0.2){
-      return {range:'5평 미만', pct:20, corrected:corrected,
-        text:'5평 미만 구간 · 소면적 +20% 할증 적용' + (corrected ? ' (이전 구간 최소금액 보장 ' + won(raw) + ' → ' + won(amount) + ')' : '')};
+      o.range = '5평 미만'; o.pct = 20;
+      o.reason = '소면적 +20% 할증 적용' + (corrected ? ' (이전 구간 최소금액 보장 ' + won(raw) + ' → ' + won(amount) + ')' : '');
+    } else if(fi.pct === 0.1){
+      o.range = '5평 이상~10평 미만'; o.pct = 10;
+      o.reason = '10평 미만 소면적 +10% 할증 적용' + (corrected ? ' (이전 구간 최소금액 보장 ' + won(raw) + ' → ' + won(amount) + ')' : '');
+    } else if(corrected){
+      o.range = '10평 이상';
+      o.reason = '10평 미만 구간 최대금액 역전 방지 최소보정 적용 (' + won(raw) + ' → ' + won(amount) + ')';
+    } else {
+      o.range = '10평 이상';
+      o.reason = '소면적 할증 없음';
     }
-    if(fi.pct === 0.1){
-      return {range:'5평 이상~10평 미만', pct:10, corrected:corrected,
-        text:'5평 이상~10평 미만 구간 · 10평 미만 소면적 +10% 할증 적용' + (corrected ? ' (이전 구간 최소금액 보장 ' + won(raw) + ' → ' + won(amount) + ')' : '')};
-    }
-    if(corrected){
-      return {range:'10평 이상', pct:0, corrected:true,
-        text:'10평 이상 구간 · 10평 미만 구간 최대금액 역전 방지 최소보정 적용 (' + won(raw) + ' → ' + won(amount) + ')'};
-    }
-    return {range:'10평 이상', pct:0, corrected:false, text:'10평 이상 구간 · 소면적 할증 없음'};
+    o.text = o.range + ' 구간 · ' + o.reason;
+    return o;
   }
   function floorAmount(){
     var fi = floorInfo();
@@ -2663,7 +2666,7 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
     }
     h += '<div class="calc-row total"><span>바닥 시공 금액 <small>자재비+시공비 포함</small></span><b>' + won(amount) + '</b></div>';
     if(tier){
-      h += '<div class="floor-tier' + (fi.pct > 0 ? ' warn' : '') + '" id="floorTierBadge"><span class="ft-label">적용 구간</span><b>' + tier.range + '</b><span>· ' + tier.text + '</span></div>';
+      h += '<div class="floor-tier' + (fi.pct > 0 ? ' warn' : '') + '" id="floorTierBadge"><span class="ft-label">적용 구간</span><b>' + tier.range + '</b><span>· ' + tier.reason + '</span></div>';
     }
     h += '</div>';
     return h;
