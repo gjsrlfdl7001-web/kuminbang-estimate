@@ -639,6 +639,66 @@
   }
   .toast[hidden]{display:none}
   @media (min-width:980px){ .toast{bottom:28px} }
+
+  /* 임시 저장 안내 바 */
+  .draftbar{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 14px;display:flex;flex-direction:column;gap:8px}
+  .db-main{font-size:12.5px;color:var(--quiet);line-height:1.55}
+  .db-main b{color:var(--text);font-weight:800}
+  .db-act{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .db-clear{min-height:38px;padding:0 13px;border-radius:10px;border:1px solid var(--ctl-line);background:var(--fill);color:var(--text);font-size:12.5px;font-weight:800}
+  .db-clear:active{transform:scale(.98)}
+  .db-status{font-size:12px;color:var(--accent);font-weight:700}
+  .db-how{font-size:11.5px;color:var(--quiet);line-height:1.5;border-top:1px dashed var(--line);padding-top:8px}
+  /* 부분 바닥 구간 배지 */
+  .floor-tier{display:flex;align-items:flex-start;gap:7px;flex-wrap:wrap;font-size:12px;line-height:1.5;padding:8px 10px;border-radius:10px;background:var(--key-soft);color:var(--text);margin-top:8px}
+  .floor-tier .ft-label{font-size:10.5px;font-weight:800;color:var(--accent);border:1px solid var(--ctl-line);border-radius:6px;padding:1px 5px;line-height:1.35;flex:none}
+  .floor-tier.warn{background:var(--note-bg);border:1px dashed var(--note-line)}
+  .floor-tier b{font-weight:800}
+  /* 싱크대 직접 입력·측정 도해·포함 사양 */
+  .sinklen-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--fill);border-radius:12px;padding:10px 12px}
+  .sinklen-row label{font-size:13px;font-weight:700}
+  .sinklen-box{display:inline-flex;align-items:center;gap:5px;flex:none}
+  .sinklen-box .inp{width:88px;text-align:right;font-weight:800;min-height:42px}
+  .sinklen-box span{font-size:14px;font-weight:700}
+  .sinklen-row .hint{flex:1 1 100%;font-size:11.5px}
+  .sink-measure{margin-top:4px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px}
+  .sink-measure h4{font-size:13px;font-weight:800;margin:0 0 2px}
+  .sink-measure-sub{font-size:11.5px;color:var(--quiet);line-height:1.45;margin:0 0 8px}
+  .sink-measure svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}
+  .sd-wall{stroke:var(--faint);stroke-width:8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .sd-cab{stroke:var(--gold);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .sd-corner{fill:var(--card);stroke:var(--text);stroke-width:2.2}
+  .sd-txt{fill:var(--text);font-size:12px;font-weight:800;font-family:Pretendard, system-ui, sans-serif}
+  .sd-sub{fill:var(--quiet);font-size:10.5px;font-weight:600;font-family:Pretendard, system-ui, sans-serif}
+  .sd-tag{fill:var(--text);font-size:9.5px;font-weight:800;font-family:Pretendard, system-ui, sans-serif}
+  .sd-tag-bg{fill:var(--gold-soft)}
+  .sink-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .specsplit{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+  .specsplit.in{border-color:var(--ctl-line);background:var(--key-soft)}
+  .specsplit h5{font-size:12px;font-weight:800;margin:0 0 5px;color:var(--text)}
+  .specsplit ul{list-style:none;display:flex;flex-direction:column;gap:3px}
+  .specsplit li{font-size:11.5px;color:var(--quiet);line-height:1.45;padding-left:11px;position:relative}
+  .specsplit li::before{content:"·";position:absolute;left:2px;font-weight:800}
+  .specsplit.in li{color:var(--text)}
+  @media (max-width:520px){ .sink-specs{grid-template-columns:1fr} }
+  /* 욕실 2곳 개별 설정 */
+  .bathslots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .bathslot{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--fill);text-align:left}
+  .bathslot b{font-size:13px;font-weight:800;color:var(--text)}
+  .bathslot span{font-size:11px;color:var(--quiet);line-height:1.35}
+  .bathslot.on{background:var(--key);border-color:var(--key)}
+  .bathslot.on b{color:var(--on-key)}
+  .bathslot.on span{color:var(--on-key-gold)}
+  .bathslot-note{font-size:11.5px;color:var(--quiet);line-height:1.5}
+  .bathsumtwo{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+  .bsrow{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--quiet);line-height:1.45}
+  .bsrow span{min-width:0}
+  .bsrow b{color:var(--text);white-space:nowrap;font-weight:800}
+  .bsrow.on span b{color:var(--accent)}
+  .bsrow.total{border-top:1px dashed var(--line);padding-top:6px;font-size:13px;color:var(--text);font-weight:800}
+  .qsub{display:flex;justify-content:space-between;gap:10px;margin-top:4px;padding:6px 8px;border-radius:8px;background:var(--fill);font-size:11.5px;color:var(--text);line-height:1.45}
+  .qsub span{min-width:0}
+  .qsub b{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -668,9 +728,18 @@
       <li><button type="button" class="stepbtn" data-act="goto" data-step="1" data-target="secCust"><span class="sn">01</span><span class="st">고객·현장</span></button></li>
       <li><button type="button" class="stepbtn" data-act="goto" data-step="2" data-target="secCond"><span class="sn">02</span><span class="st">집 조건</span></button></li>
       <li><button type="button" class="stepbtn" data-act="goto" data-step="3" data-target="secShop"><span class="sn">03</span><span class="st">공정 쇼핑</span></button></li>
-      <li><button type="button" class="stepbtn" data-act="quote-step" data-step="4"><span class="sn">04</span><span class="st">견적서 전송</span></button></li>
+      <li><button type="button" class="stepbtn" data-act="quote-step" data-step="4"><span class="sn">04</span><span class="st">링크 복사/공유</span></button></li>
     </ol>
   </header>
+
+  <section class="draftbar" aria-label="임시 저장 및 개인정보 안내" id="draftBar">
+    <div class="db-main"><b>임시 저장</b> · 집 조건, 담은 공정, 선택 옵션, 입력한 고객 정보(성함·연락처·지역·주소·희망 일정)가 <b>이 기기 브라우저에만</b> 자동 저장됩니다. <b>서버로 전송되지 않습니다.</b> 새로고침해도 그대로 이어집니다.</div>
+    <div class="db-act">
+      <button type="button" class="db-clear" id="draftClearBtn" data-act="draft-clear">임시 저장 삭제(초기화)</button>
+      <span class="db-status" id="draftStatus">저장된 임시 데이터 없음</span>
+    </div>
+    <p class="db-how">삭제 방법: 위 <b>임시 저장 삭제(초기화)</b> 버튼을 누르면 이 기기에 저장된 견적 임시 데이터가 즉시 삭제되고 계산기가 처음 상태로 초기화됩니다. 브라우저 설정의 ‘사이트 데이터 삭제’로도 지울 수 있습니다. 담은 항목이 있을 때 새로고침하거나 페이지를 닫으면 이탈 경고가 표시됩니다.</p>
+  </section>
 
   <section class="card setup cust-setup" id="secCust" aria-label="고객·현장 정보">
     <div class="setup-head">
@@ -926,7 +995,7 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
     windowFull:{cat:'entry', name:'전체 샷시 교체', sub:'KCC / LX(지인) · 공급 평수 연동 · 24T 로이복층 실속 / 고급형 선택'},
     windowPart:{cat:'entry', name:'부분 샷시 교체', sub:'거실 분합창 · 방 창 · 발코니 창 · 주방 창 — 위치별 개수 선택'},
     livingLight:{cat:'elec', name:'메인 거실등', sub:'LED 거실등 · 설치 포함'},
-    downlight:{cat:'elec', name:'매립등 (다운라이트)', sub:'개당 · 교체 설치 포함'},
+    downlight:{cat:'elec', name:'매립등 (다운라이트)', sub:'기존 위치 교체 38,000원/개 · 신설 타공·배선 55,000원/개 · 천장 구조·배선 조건 현장 확인'},
     coveLight:{cat:'elec', name:'커튼박스 간접조명', sub:'1개소 250,000원 · 추가 1개소당 +100,000원'},
     ceilingFan:{cat:'elec', name:'실링팬', sub:'용도·사이즈별 모델 선택 · 제품·설치 포함'},
     switchOutlet:{cat:'elec', name:'스위치·콘센트 교체', sub:'기본 유광 / 무광 슬림 / 고급 라인 · 개당 또는 세트'},
@@ -980,6 +1049,12 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
       {v:'u',    label:'ㄷ자형', rate:1350000}
     ]
   };
+
+  /* 매립등(다운라이트) 시공 방식 — 기존 위치 교체(철거·설치 포함) vs 신설 타공·배선 */
+  var DOWNLIGHT_TYPES = [
+    {v:'replace', label:'기존 위치 교체', rate:38000, short:'기존 등 철거·설치 포함'},
+    {v:'new',     label:'신설 타공·배선', rate:55000, short:'천장 타공·배선 신설 기준'}
+  ];
 
   /* 현관 중문: 종류(개폐방식 · 참고 이미지) + 프레임 마감 + 색상 */
   var JUNGMUN_TYPES = [
@@ -1084,19 +1159,52 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
     f5:{basin:'bf4', shower:'sf5'},
     f6:{basin:'bf1', shower:'sf6'}
   };
+  function migrateBathUnit(u){
+    if(!u || typeof u !== 'object') return u;
+    if(u.faucet != null){
+      var lg = BATH_LEGACY_FAUCET[u.faucet];
+      if(lg){
+        if(!u.faucetBasin) u.faucetBasin = lg.basin;
+        if(!u.faucetShower) u.faucetShower = lg.shower;
+      }
+      delete u.faucet;
+    }
+    if(!u.tile) u.tile = 't300600';
+    if(!u.basin) u.basin = 'b1';
+    if(!u.toilet) u.toilet = 't1';
+    if(!u.faucetBasin) u.faucetBasin = 'bf1';
+    if(!u.faucetShower) u.faucetShower = 'sf1';
+    if(!u.cabinet) u.cabinet = 'c1';
+    if(typeof u.cabSize !== 'number' || !isFinite(u.cabSize)) u.cabSize = 1200;
+    return u;
+  }
   function migrateBathState(st){
     st = st || (state && state.prod && state.prod.bathroom);
     if(!st) return st;
-    if(st.faucet != null){
-      var lg = BATH_LEGACY_FAUCET[st.faucet];
-      if(lg){
-        if(!st.faucetBasin) st.faucetBasin = lg.basin;
-        if(!st.faucetShower) st.faucetShower = lg.shower;
-      }
-      delete st.faucet;
-    }
-    if(!st.faucetBasin) st.faucetBasin = 'bf1';
-    if(!st.faucetShower) st.faucetShower = 'sf1';
+    migrateBathUnit(st);
+    if(st.bath2 && typeof st.bath2 === 'object') migrateBathUnit(st.bath2);
+    return st;
+  }
+  function bathCloneUnit(src){
+    migrateBathUnit(src);
+    return {
+      tile: src.tile, basin: src.basin, toilet: src.toilet,
+      faucetBasin: src.faucetBasin, faucetShower: src.faucetShower,
+      cabinet: src.cabinet, cabSize: src.cabSize
+    };
+  }
+  /* 욕실 2 설정은 처음 2곳으로 늘릴 때 욕실 1의 현재 사양을 복사해 시작하고, 이후에는 독립적으로 유지한다. */
+  function ensureBath2(){
+    var st = state.prod.bathroom;
+    migrateBathState(st);
+    if(!st.bath2 || typeof st.bath2 !== 'object') st.bath2 = bathCloneUnit(st);
+    else migrateBathUnit(st.bath2);
+    return st.bath2;
+  }
+  function bathUnit(slot){
+    var st = state.prod.bathroom;
+    migrateBathState(st);
+    if(slot === 2) return ensureBath2();
     return st;
   }
   /* 상부장(거울장) 6종 — 제품별 실제 규격.
@@ -1255,6 +1363,7 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
   var seq = 10;
   var state = {
     tab: 'wall',
+    bathSlot: 1,
     space: 'apt',
     area: 25,
     reside: 'empty',
@@ -1302,7 +1411,7 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
       windowFull:{opt:'basic', brand:'kcc', qty:25},
       windowPart:{opt:'living', qty:1, counts:{living:1, roomBig:0, room:0, balcony:0, kitchen:0}},
       livingLight:{qty:1},
-      downlight:{qty:10},
+      downlight:{opt:'replace', qty:10},
       coveLight:{qty:1},
       ceilingFan:{opt:'room', qty:1},
       switchOutlet:{opt:'each', line:'basic', qty:13},
@@ -1311,6 +1420,7 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
       screen:{qty:1}
     }
   };
+  var DEFAULT_STATE_JSON = JSON.stringify(state);
 
   /* ────────────────────────────── 유틸 ────────────────────────────── */
   function $(sel){ return document.querySelector(sel); }
@@ -1485,6 +1595,26 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
     if(fi.mode !== 'part') return raw;
     return Math.max(raw, floorPartMin(fi.pyeong, unit));
   }
+  /* 부분 시공 바닥의 적용 구간·할증/보정 사유 (배지·견적서 상세 공용) */
+  function floorTierInfo(fi, unit){
+    if(!fi || fi.mode !== 'part' || fi.pyeong <= 0) return null;
+    var raw = Math.round(fi.pyeong * unit * (1 + fi.pct));
+    var amount = floorCalcAmount(fi, unit);
+    var corrected = amount > raw;
+    if(fi.pct === 0.2){
+      return {range:'5평 미만', pct:20, corrected:corrected,
+        text:'5평 미만 구간 · 소면적 +20% 할증 적용' + (corrected ? ' (이전 구간 최소금액 보장 ' + won(raw) + ' → ' + won(amount) + ')' : '')};
+    }
+    if(fi.pct === 0.1){
+      return {range:'5평 이상~10평 미만', pct:10, corrected:corrected,
+        text:'5평 이상~10평 미만 구간 · 10평 미만 소면적 +10% 할증 적용' + (corrected ? ' (이전 구간 최소금액 보장 ' + won(raw) + ' → ' + won(amount) + ')' : '')};
+    }
+    if(corrected){
+      return {range:'10평 이상', pct:0, corrected:true,
+        text:'10평 이상 구간 · 10평 미만 구간 최대금액 역전 방지 최소보정 적용 (' + won(raw) + ' → ' + won(amount) + ')'};
+    }
+    return {range:'10평 이상', pct:0, corrected:false, text:'10평 이상 구간 · 소면적 할증 없음'};
+  }
   function floorAmount(){
     var fi = floorInfo();
     var o = optOf(OPT.floor, state.prod.floor.opt);
@@ -1513,8 +1643,8 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
   }
 
   /* 욕실 선택 조합 */
-  function bathSelection(){
-    var st = migrateBathState(state.prod.bathroom);
+  function bathSelectionOf(st){
+    st = migrateBathUnit(st);
     var tile = optOf(BATH_TILES, st.tile);
     var bs = optOf(BATH_BASIN, st.basin);
     var tl = optOf(BATH_TOILET, st.toilet);
@@ -1524,6 +1654,22 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
     var cs = cabSizeOf(cb, st.cabSize);
     var optAdd = bs.add + tl.add + fb.add + fs.add + cb.add + cs.delta;
     return {tile:tile, bs:bs, tl:tl, fb:fb, fs:fs, cb:cb, cs:cs, optAdd:optAdd, per: 2600000 + tile.add + optAdd};
+  }
+  function bathSelection(slot){
+    return bathSelectionOf(bathUnit(slot === 2 ? 2 : 1));
+  }
+  function bathCabText(sel){
+    return cabIsFixed(sel.cb) ? (sel.cb.fixed || (sel.cs.label + ' 고정')) : sel.cs.label;
+  }
+  function bathUnitOptText(sel){
+    return sel.tile.label + ' · ' + sel.bs.model + ' / ' + sel.tl.model + ' / ' + sel.fb.model + ' / ' + sel.fs.model + ' / ' + sel.cb.model + ' ' + bathCabText(sel);
+  }
+  function bathUnitSpecList(sel){
+    return '세면기 ' + sel.bs.brand + ' ' + sel.bs.model + (sel.bs.add ? ' (' + wonSigned(sel.bs.add) + ')' : ' · 기본') +
+      ' · 양변기 ' + sel.tl.brand + ' ' + sel.tl.model + (sel.tl.add ? ' (' + wonSigned(sel.tl.add) + ')' : ' · 기본') +
+      ' · 세면대 수전 ' + sel.fb.brand + ' ' + sel.fb.model + (sel.fb.add ? ' (' + wonSigned(sel.fb.add) + ')' : ' · 기본') +
+      ' · 샤워·욕조 수전 ' + sel.fs.brand + ' ' + sel.fs.model + (sel.fs.add ? ' (' + wonSigned(sel.fs.add) + ')' : ' · 기본') +
+      ' · 상부장 ' + sel.cb.brand + ' ' + sel.cb.model + ' ' + bathCabText(sel) + (sel.cb.add + sel.cs.delta ? ' (' + wonSigned(sel.cb.add + sel.cs.delta) + ')' : ' · 기본');
   }
   /* 욕실 옵션 추가금 표기: 양수 +150,000원/곳 · 음수(기존 제품 재사용) -120,000원/곳 · 0 기본 포함 */
   function bathAddNote(add){ return add ? ' ' + wonSigned(add) + '/곳' : ' · 기본 포함'; }
@@ -1589,7 +1735,7 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
 
     var st = state.prod[id];
     var M = META[id];
-    var o, q = st.qty, amount = 0, optLabel = '', details = [], unitLine = '', qtyText = '';
+    var o, q = st.qty, amount = 0, optLabel = '', details = [], unitLine = '', qtyText = '', subLines = null;
 
     switch(id){
       case 'wallpaper':
@@ -1617,12 +1763,14 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
         unitLine = '평당 ' + won(o.unit) + ' (자재비 + 시공비 포함)';
         qtyText = fi.mode === 'all'
           ? state.area + '평 (' + areaWord() + ' ' + state.area + '평 기준 · 전체 시공)'
-          : fi.pyeong.toFixed(1) + '평 (' + fi.sqm.toFixed(2) + '㎡ · 일부 공간 시공)';
+          : fi.pyeong.toFixed(2) + '평 (' + fi.sqm.toFixed(2) + '㎡ · 일부 공간 시공)';
         details = [];
         if(fi.mode === 'part'){
           details.push('일부 공간: ' + fi.rooms.map(function(x){
-            return (x.r.name || '공간') + ' ' + num(x.r.w) + '×' + num(x.r.h) + 'm (' + x.sqm.toFixed(2) + '㎡)';
+            return (x.r.name || '공간') + ' ' + num(x.r.w) + '×' + num(x.r.h) + 'm (' + x.sqm.toFixed(2) + '㎡ · ' + (x.sqm / 3.3058).toFixed(2) + '평)';
           }).join(', '));
+          var fti = floorTierInfo(fi, o.unit);
+          if(fti) details.push('적용 구간: ' + fti.range + ' — ' + fti.text);
           if(fi.pct > 0){
             details.push('소규모 할증 +' + Math.round(fi.pct * 100) + '% 적용 — 자재 로스(파·자투리)와 기본 인건비 반영: ' + won(fbase) + ' + 할증 ' + won(fraw - fbase) + ' = ' + won(fraw));
             if(amount > fraw){
@@ -1747,22 +1895,39 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
         break;
 
       case 'bathroom': {
-        var sel = bathSelection();
         q = st.qty;
-        amount = q * sel.per;
-        var cabSizeTxt = cabIsFixed(sel.cb) ? (sel.cb.fixed || sel.cs.label + ' 고정') : sel.cs.label;
-        optLabel = sel.tile.label + ' · ' + sel.bs.model + ' / ' + sel.tl.model + ' / ' + sel.fb.model + ' / ' + sel.fs.model + ' / ' + sel.cb.model + ' ' + cabSizeTxt;
-        unitLine = '1곳당 ' + won(sel.per) + ' (기본 2,600,000원 + 선택 옵션)';
-        qtyText = q + '곳';
-        details = [
-          '타일 ' + sel.tile.label + ' — 시공 난이도 ' + sel.tile.diff + ' · 인건비 ' + sel.tile.labor + (sel.tile.add > 0 ? ' (+' + won(sel.tile.add) + '/곳)' : ' (기본 포함)'),
-          '세면기 ' + sel.bs.brand + ' ' + sel.bs.model + ' (' + sel.bs.name + ')' + bathAddNote(sel.bs.add),
-          '양변기 ' + sel.tl.brand + ' ' + sel.tl.model + ' (' + sel.tl.name + ')' + bathAddNote(sel.tl.add),
-          '세면대 수전 ' + sel.fb.brand + ' ' + sel.fb.model + ' (' + sel.fb.name + ')' + bathAddNote(sel.fb.add),
-          '샤워·욕조 수전 ' + sel.fs.brand + ' ' + sel.fs.model + ' (' + sel.fs.name + ')' + bathAddNote(sel.fs.add),
-          '상부장 ' + sel.cb.brand + ' ' + sel.cb.model + ' (' + sel.cb.name + ') · ' + cabSizeLabel(sel.cb, sel.cs) + (sel.cb.add + sel.cs.delta ? ' ' + wonSigned(sel.cb.add + sel.cs.delta) + '/곳' : ' · 기본 포함'),
-          '방수·천장 돔·환풍기·설치 포함 · 욕실 올 철거·폐기물 900,000원/곳은 공통 작업비에 반영'
-        ];
+        if(q >= 2){
+          var selA = bathSelection(1), selB = bathSelection(2);
+          amount = selA.per + selB.per;
+          optLabel = '욕실 1 [' + bathUnitOptText(selA) + '] + 욕실 2 [' + bathUnitOptText(selB) + ']';
+          unitLine = '욕실 1 ' + won(selA.per) + ' + 욕실 2 ' + won(selB.per) + ' (기본 2,600,000원/곳 + 선택 옵션)';
+          qtyText = '2곳 (욕실 1 · 욕실 2 각각 선택)';
+          details = [
+            '욕실 1 (공용 욕실 · ' + selA.tile.label + ') — ' + won(selA.per) + ' · ' + bathUnitSpecList(selA),
+            '욕실 2 (안방 욕실 · ' + selB.tile.label + ') — ' + won(selB.per) + ' · ' + bathUnitSpecList(selB),
+            '방수·천장 돔·환풍기·설치 포함 · 욕실 올 철거·폐기물 900,000원/곳은 공통 작업비에 반영'
+          ];
+          var subLines = [
+            {label:'욕실 1 (공용 욕실)', spec: bathUnitOptText(selA), amount: selA.per},
+            {label:'욕실 2 (안방 욕실)', spec: bathUnitOptText(selB), amount: selB.per}
+          ];
+        } else {
+          var sel = bathSelection(1);
+          amount = q * sel.per;
+          var cabSizeTxt = cabIsFixed(sel.cb) ? (sel.cb.fixed || sel.cs.label + ' 고정') : sel.cs.label;
+          optLabel = sel.tile.label + ' · ' + sel.bs.model + ' / ' + sel.tl.model + ' / ' + sel.fb.model + ' / ' + sel.fs.model + ' / ' + sel.cb.model + ' ' + cabSizeTxt;
+          unitLine = '1곳당 ' + won(sel.per) + ' (기본 2,600,000원 + 선택 옵션)';
+          qtyText = q + '곳';
+          details = [
+            '타일 ' + sel.tile.label + ' — 시공 난이도 ' + sel.tile.diff + ' · 인건비 ' + sel.tile.labor + (sel.tile.add > 0 ? ' (+' + won(sel.tile.add) + '/곳)' : ' (기본 포함)'),
+            '세면기 ' + sel.bs.brand + ' ' + sel.bs.model + ' (' + sel.bs.name + ')' + bathAddNote(sel.bs.add),
+            '양변기 ' + sel.tl.brand + ' ' + sel.tl.model + ' (' + sel.tl.name + ')' + bathAddNote(sel.tl.add),
+            '세면대 수전 ' + sel.fb.brand + ' ' + sel.fb.model + ' (' + sel.fb.name + ')' + bathAddNote(sel.fb.add),
+            '샤워·욕조 수전 ' + sel.fs.brand + ' ' + sel.fs.model + ' (' + sel.fs.name + ')' + bathAddNote(sel.fs.add),
+            '상부장 ' + sel.cb.brand + ' ' + sel.cb.model + ' (' + sel.cb.name + ') · ' + cabSizeLabel(sel.cb, sel.cs) + (sel.cb.add + sel.cs.delta ? ' ' + wonSigned(sel.cb.add + sel.cs.delta) + '/곳' : ' · 기본 포함'),
+            '방수·천장 돔·환풍기·설치 포함 · 욕실 올 철거·폐기물 900,000원/곳은 공통 작업비에 반영'
+          ];
+        }
         break;
       }
 
@@ -1770,9 +1935,20 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
         q = st.qty; amount = q * 180000; optLabel = 'LED 거실등 · 설치 포함'; unitLine = '대당 180,000원'; qtyText = q + '대';
         break;
 
-      case 'downlight':
-        q = st.qty; amount = q * 38000; optLabel = '다운라이트 교체'; unitLine = '개당 38,000원'; qtyText = q + '개';
+      case 'downlight': {
+        var dl = optOf(DOWNLIGHT_TYPES, st.opt);
+        q = st.qty; amount = q * dl.rate;
+        optLabel = dl.label + ' · ' + dl.short;
+        unitLine = '개당 ' + won(dl.rate) + ' · ' + dl.short;
+        qtyText = q + '개';
+        details = dl.v === 'new'
+          ? ['신설 타공·배선 기준 — 천장 타공·배선 신설 포함: ' + q + '개 × ' + won(dl.rate) + ' = ' + won(amount),
+             '천장 구조(콘크리트 천장·우물천장·석고보드 보강 여부)와 기존 배선 활용 가능 여부에 따라 현장 실측 후 별도 비용이 발생할 수 있습니다.',
+             '장거리 배선·분전함 증설·스위치 추가가 필요한 경우 별도 비용이 추가될 수 있습니다.']
+          : ['기존 위치 교체 — 기존 등 철거·새 매립등 설치 포함: ' + q + '개 × ' + won(dl.rate) + ' = ' + won(amount),
+             '기존 배선·타공 위치를 그대로 사용합니다 · 천장 구조(콘크리트·우물천장·석고보드 보강 여부)는 현장 확인 후 확정됩니다.'];
         break;
+      }
 
       case 'coveLight':
         q = st.qty; amount = q >= 1 ? 250000 + (q - 1) * 100000 : 0;
@@ -1946,10 +2122,12 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
       }
     }
 
-    return {
+    var outItem = {
       id:id, cat:M.cat, name:M.name, optLabel:optLabel, qty:q, qtyText:qtyText,
       amount:amount, unitLine:unitLine, details:details
     };
+    if(subLines && subLines.length) outItem.subLines = subLines;
+    return outItem;
   }
 
   function computeAuto(lines){
@@ -2094,6 +2272,11 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
       bodyLines.push('■ 담은 공정 (' + r.lines.length + '개 · 부가세 별도)');
       r.lines.forEach(function(l, i){
         bodyLines.push((i + 1) + '. ' + l.name + ' · ' + l.optLabel + ' · ' + l.qtyText + ' — ' + won(l.amount));
+        if(l.subLines && l.subLines.length){
+          l.subLines.forEach(function(sb){
+            bodyLines.push('   - ' + sb.label + ' (' + sb.spec + ') — ' + won(sb.amount));
+          });
+        }
       });
     } else {
       bodyLines.push('■ 담은 공정 없음');
@@ -2103,7 +2286,14 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
     var linesTxt = bodyLines.join('\n');
     if(linesTxt.length > budget){
       var shortLines = ['■ 담은 공정 (' + r.lines.length + '개 · 부가세 별도)'];
-      r.lines.forEach(function(l, i){ shortLines.push((i + 1) + '. ' + l.name + ' — ' + won(l.amount)); });
+      r.lines.forEach(function(l, i){
+        if(l.subLines && l.subLines.length){
+          var sbTxt = l.subLines.map(function(sb){ return sb.label + ' ' + sb.spec + ' ' + won(sb.amount); }).join(' + ');
+          shortLines.push((i + 1) + '. ' + l.name + ' (' + sbTxt + ') — ' + won(l.amount));
+        } else {
+          shortLines.push((i + 1) + '. ' + l.name + ' — ' + won(l.amount));
+        }
+      });
       linesTxt = shortLines.join('\n');
     }
     if(linesTxt.length > budget){
@@ -2143,6 +2333,9 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
       out.push('■ 담은 공정 (부가세 별도)');
       r.lines.forEach(function(l, i){
         out.push((i + 1) + '. ' + l.name + ' · ' + l.optLabel + ' · ' + l.qtyText + ' — ' + won(l.amount));
+        if(l.subLines && l.subLines.length){
+          l.subLines.forEach(function(sb){ out.push('   · ' + sb.label + ' (' + sb.spec + ') — ' + won(sb.amount)); });
+        }
         l.details.forEach(function(d){ out.push('   ㄴ ' + d); });
       });
     } else {
@@ -2377,11 +2570,55 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
       '</section>';
   }
 
+  /* 싱크대 ㄱ자·ㄷ자형 길이 측정 방법 SVG 도해 */
+  function sinkMeasureHtml(){
+    var svg = '<svg viewBox="0 0 360 300" role="img" aria-labelledby="sinkMeasureTitle sinkMeasureDesc">' +
+      '<title id="sinkMeasureTitle">싱크대 일자형·ㄱ자형·ㄷ자형 길이 측정 방법</title>' +
+      '<desc id="sinkMeasureDesc">벽면을 따라 상하부장이 들어가는 구간의 길이를 합산하고, 모서리 코너는 한 번만 계산합니다.</desc>' +
+      /* row 1: 일자형 */
+      '<text x="10" y="24" class="sd-txt">일자형</text>' +
+      '<path d="M86 54 L236 54" class="sd-wall"/>' +
+      '<path d="M86 44 L236 44" class="sd-cab"/>' +
+      '<path d="M86 66 L86 72 M236 66 L236 72 M86 69 L236 69" class="sd-dim" style="stroke-width:1.5"/>' +
+      '<text x="161" y="84" text-anchor="middle" class="sd-sub">A</text>' +
+      '<text x="270" y="49" class="sd-txt">길이 = A</text>' +
+      '<text x="270" y="65" class="sd-sub">예: 3.0m</text>' +
+      /* row 2: ㄱ자형 */
+      '<text x="10" y="116" class="sd-txt">ㄱ자형</text>' +
+      '<path d="M84 132 L164 132 L164 198" class="sd-wall"/>' +
+      '<path d="M84 142 L154 142 L154 198" class="sd-cab"/>' +
+      '<circle cx="154" cy="142" r="4.5" class="sd-corner"/>' +
+      '<rect x="172" y="120" width="52" height="16" rx="8" class="sd-tag-bg"/>' +
+      '<text x="198" y="131.5" text-anchor="middle" class="sd-tag">코너 1회</text>' +
+      '<text x="120" y="126" text-anchor="middle" class="sd-sub">A</text>' +
+      '<text x="176" y="170" class="sd-sub">B</text>' +
+      '<text x="232" y="148" class="sd-txt">길이 = A + B</text>' +
+      '<text x="232" y="164" class="sd-sub">모서리 코너는 한 번만 계산</text>' +
+      /* row 3: ㄷ자형 */
+      '<text x="10" y="226" class="sd-txt">ㄷ자형</text>' +
+      '<path d="M84 278 L84 244 L164 244 L164 278" class="sd-wall"/>' +
+      '<path d="M94 278 L94 254 L154 254 L154 278" class="sd-cab"/>' +
+      '<circle cx="94" cy="254" r="4.5" class="sd-corner"/>' +
+      '<circle cx="154" cy="254" r="4.5" class="sd-corner"/>' +
+      '<text x="124" y="236" text-anchor="middle" class="sd-sub">A</text>' +
+      '<text x="72" y="264" class="sd-sub">B</text>' +
+      '<text x="168" y="264" class="sd-sub">C</text>' +
+      '<rect x="196" y="238" width="66" height="16" rx="8" class="sd-tag-bg"/>' +
+      '<text x="229" y="249.5" text-anchor="middle" class="sd-tag">코너 2곳 각 1회</text>' +
+      '<text x="232" y="272" class="sd-txt">길이 = A + B + C</text>' +
+      '</svg>';
+    return '<div class="sink-measure">' +
+      '<h4>ㄱ자·ㄷ자형 싱크대 길이 측정 방법</h4>' +
+      '<p class="sink-measure-sub">벽면을 따라 상·하부장이 들어가는 구간을 m 단위로 재어 합산합니다. 모서리(코너)가 겹치는 구간은 한 번만 계산해 중복 가산하지 않습니다.</p>' +
+      svg +
+      '<p class="hint">예) ㄱ자형: 긴 벽 2.4m + 짧은 벽 1.2m = 3.6m (코너 폭은 다시 더하지 않음) · ㄷ자형: 벽 A + B + C, 코너 2곳은 각각 한 번만 계산</p>' +
+      '</div>';
+  }
   /* 바닥 일부 공간 행 + 계산 박스 */
   function frOutHtml(r){
     var a = floorRoomSqm(r);
     if(a <= 0) return '<span>가로·세로를 입력하면 면적이 자동 계산됩니다.</span>';
-    return '<span>' + num(r.w) + 'm × ' + num(r.h) + 'm = <b>' + a.toFixed(2) + '㎡</b> · ' + (a / 3.3058).toFixed(1) + '평</span>';
+    return '<span>' + num(r.w) + 'm × ' + num(r.h) + 'm = <b>' + a.toFixed(2) + '㎡</b> (' + (a / 3.3058).toFixed(2) + '평)</span>';
   }
   function floorRoomsHtml(){
     return state.floorRooms.map(function(r){
@@ -2409,8 +2646,9 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
     var base = Math.round(fi.pyeong * o.unit);
     var raw = Math.round(fi.pyeong * o.unit * (1 + fi.pct));
     var amount = floorCalcAmount(fi, o.unit);
+    var tier = floorTierInfo(fi, o.unit);
     var h = '<div class="calcbox">' +
-      '<div class="calc-row"><span>일부 공간 합계 면적</span><b>' + fi.sqm.toFixed(2) + '㎡ · ' + fi.pyeong.toFixed(1) + '평</b></div>' +
+      '<div class="calc-row"><span>일부 공간 합계 면적</span><b>' + fi.sqm.toFixed(2) + '㎡ (' + fi.pyeong.toFixed(2) + '평)</b></div>' +
       '<div class="calc-row"><span>' + o.label + ' 기본 <small>평당 ' + won(o.unit) + ' · 자재비+시공비 포함</small></span><b>' + won(base) + '</b></div>';
     if(fi.pct > 0){
       h += '<div class="calc-row warn"><span>소규모 할증 +' + Math.round(fi.pct * 100) + '% <small>' + (fi.pct === 0.2 ? '5평 미만' : '5평 이상~10평 미만') + ' · 자재 로스·기본 인건비</small></span><b>+' + won(raw - base) + '</b></div>';
@@ -2423,13 +2661,59 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
         h += '<div class="calc-row warn"><span>이전 구간 최소금액 보장 <small>10평 미만 구간 상한 이상 유지</small></span><b>+' + won(amount - raw) + '</b></div>';
       }
     }
-    h += '<div class="calc-row total"><span>바닥 시공 금액 <small>자재비+시공비 포함</small></span><b>' + won(amount) + '</b></div></div>';
+    h += '<div class="calc-row total"><span>바닥 시공 금액 <small>자재비+시공비 포함</small></span><b>' + won(amount) + '</b></div>';
+    if(tier){
+      h += '<div class="floor-tier' + (fi.pct > 0 ? ' warn' : '') + '" id="floorTierBadge"><span class="ft-label">적용 구간</span><b>' + tier.range + '</b><span>· ' + tier.text + '</span></div>';
+    }
+    h += '</div>';
     return h;
   }
+  /* 기존 마루 철거 옵션의 실제 공급가 합계 증액(철거+폐기물·보양 공통비 변동)을 현재 장바구니 기준으로 계산 */
+  function floorRemoveImpact(){
+    var hadFloor = !!state.cart.floor;
+    var prevRemove = !!state.floorRemove;
+    if(!hadFloor) state.cart.floor = true;
+    state.floorRemove = false;
+    var off = computeAll();
+    state.floorRemove = true;
+    var on = computeAll();
+    if(!hadFloor) delete state.cart.floor;
+    state.floorRemove = prevRemove;
+    function sumRow(res, needle){
+      var t = 0;
+      (res.auto.rows || []).forEach(function(r){ if(typeof r.amount === 'number' && r.label.indexOf(needle) >= 0) t += r.amount; });
+      return t;
+    }
+    var delta = on.supply - off.supply;
+    var cut = 0;
+    (on.auto.rows || []).forEach(function(r){ if(r.label.indexOf('기존 마루 철거') === 0 && typeof r.amount === 'number') cut += r.amount; });
+    var wasteDelta = sumRow(on, '폐기물 차량 반출') - sumRow(off, '폐기물 차량 반출');
+    var protectDelta = sumRow(on, '바닥 보양·자재 정리') - sumRow(off, '바닥 보양·자재 정리');
+    if(wasteDelta < 0) wasteDelta = 0;
+    if(protectDelta < 0) protectDelta = 0;
+    var commonDelta = delta - cut;
+    var detail = '';
+    if(commonDelta <= 0){
+      detail = '(폐기물·보양 공통비 이미 포함, 중복 청구 없음)';
+    } else {
+      var extras = [];
+      if(wasteDelta > 0) extras.push('폐기물 ' + won(wasteDelta));
+      if(protectDelta > 0) extras.push('보양 ' + won(protectDelta));
+      var extraTxt = extras.length ? extras.join('·') : won(commonDelta);
+      detail = '(철거 ' + won(cut) + ' + 공통비 ' + extraTxt + ' 추가';
+      var included = [];
+      if(wasteDelta <= 0) included.push('폐기물');
+      if(protectDelta <= 0) included.push('보양');
+      if(included.length) detail += ' · ' + included.join('·') + ' 이미 포함';
+      detail += ')';
+    }
+    return {inCart:hadFloor, on:prevRemove, delta:delta, cut:cut, wasteDelta:wasteDelta, protectDelta:protectDelta, commonDelta:commonDelta, detail:detail};
+  }
   function floorRemoveNoteHtml(){
-    var fi = floorInfo();
-    var py = Math.round(fi.pyeong);
-    return '<b>자동 반영</b> · 기존 마루 철거·폐기물 ' + py + '평 × 22,000원 = <b>' + won(py * 22000) + '</b>' + (state.cart.floor ? '' : ' <span class="hint">(바닥 시공을 담으면 함께 적용)</span>');
+    var im = floorRemoveImpact();
+    var prefix = im.on ? '켜짐 — 총 ' : (im.inCart ? '체크 시 총 ' : '바닥 시공을 담으면 체크 시 총 ');
+    var sign = im.delta >= 0 ? '+' : '-';
+    return '<b>' + prefix + sign + won(Math.abs(im.delta)) + '</b> ' + im.detail + (im.inCart ? '' : ' <span class="hint">· 바닥 시공을 담으면 함께 적용</span>');
   }
 
   /* 탄성코트 계산 박스 */
@@ -2455,7 +2739,8 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
   }
 
   /* 욕실 사진 선택 그룹 */
-  function bathGroupHtml(field, label, list, cur, extra){
+  function bathGroupHtml(field, label, list, cur, extra, unit, slot){
+    slot = slot === 2 ? 2 : 1;
     var html = '<div class="optgroup"><span class="group-label">' + label + '</span><div class="pgrid" role="group" aria-label="' + label + '">';
     list.forEach(function(o){
       var on = cur === o.v;
@@ -2466,7 +2751,7 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
         ? '<img src="' + IMG[imgKey] + '" alt="' + esc(o.brand + ' ' + o.model + ' ' + o.name) + '" loading="lazy">'
         : '<span class="reuse-note">기존 제품<br>그대로 사용</span>';
       var ariaAttr = imgKey ? '' : ' aria-label="' + esc(o.brand + ' ' + o.model + ' — ' + o.name + ' (' + addTxt + ')') + '"';
-      html += '<button type="button" class="popt' + (on ? ' on' : '') + '" data-act="bath-opt" data-field="' + field + '" data-v="' + o.v + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + ariaAttr + '>' +
+      html += '<button type="button" class="popt' + (on ? ' on' : '') + '" data-act="bath-opt" data-field="' + field + '" data-v="' + o.v + '" data-slot="' + slot + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + ariaAttr + '>' +
         '<span class="ph' + (imgKey ? '' : ' reuse-ph') + '">' + photoHtml + (on ? '<span class="selmark">선택</span>' : '') + '</span>' +
         '<span class="brand">' + o.brand + '</span>' +
         '<span class="pname">' + o.model + '</span>' +
@@ -2480,12 +2765,12 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
       var curCb = optOf(BATH_CABINET, cur);
       html += '<p class="hint cab-note">※ 욕실 가로 폭·문틀·콘센트 간섭에 따라 설치 가능한 사이즈는 현장 확인 후 확정됩니다.</p>';
       if(!cabIsFixed(curCb)){
-        var curSz = cabSizeOf(curCb, state.prod.bathroom.cabSize);
+        var curSz = cabSizeOf(curCb, unit ? unit.cabSize : state.prod.bathroom.cabSize);
         html += '<div class="optgroup cab-sizes" style="margin-top:8px"><span class="group-label">' + esc(curCb.model) + ' 선택 가능한 폭 <small>1곳당 차액</small></span><div class="opts" role="group" aria-label="' + esc(curCb.model) + ' 선택 가능한 폭">';
         curCb.sizes.forEach(function(s){
           var on = curSz.v === s.v;
           var note = s.delta ? ' ' + wonSigned(s.delta) : (s.def ? ' · 기본' : ' · 추가금 없음');
-          html += '<button type="button" class="chip' + (on ? ' on' : '') + '" data-act="bath-opt" data-field="cabSize" data-v="' + s.v + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + s.label + note + '</button>';
+          html += '<button type="button" class="chip' + (on ? ' on' : '') + '" data-act="bath-opt" data-field="cabSize" data-v="' + s.v + '" data-slot="' + slot + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + s.label + note + '</button>';
         });
         html += '</div></div>';
       }
@@ -2496,27 +2781,47 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
 
   function renderBathroomCard(){
     var st = state.prod.bathroom;
+    migrateBathState(st);
     var inCart = !!state.cart.bathroom;
+    var two = st.qty >= 2;
+    if(two) ensureBath2(); else state.bathSlot = 1;
+    var slot = (two && state.bathSlot === 2) ? 2 : 1;
+    var unit = slot === 2 ? st.bath2 : st;
     var info = calcItem('bathroom');
-    var sel = bathSelection();
+    var sel = bathSelection(slot);
+    var sel1 = bathSelection(1);
+    var sel2 = two ? bathSelection(2) : null;
 
     var html = '<article class="pcard' + (inCart ? ' in' : '') + '" data-card="bathroom">' +
-      '<div class="p-head"><div><h3 class="p-name">욕실 전체 교체</h3><p class="p-sub">타일·세면기·양변기·세면대 수전·샤워·욕조 수전·상부장을 사진 보며 고르세요. 기존 제품 재사용도 선택할 수 있습니다. 기본 2,600,000원/곳에 선택 옵션이 더해집니다 (철거·폐기물 자동 반영).</p></div>' + (inCart ? '<span class="tag">담김</span>' : '') + '</div>';
+      '<div class="p-head"><div><h3 class="p-name">욕실 전체 교체</h3><p class="p-sub">타일·세면기·양변기·세면대 수전·샤워·욕조 수전·상부장을 사진 보며 고르세요. 기존 제품 재사용도 선택할 수 있습니다. 기본 2,600,000원/곳에 선택 옵션이 더해집니다 (철거·폐기물 자동 반영).' + (two ? ' <b>2곳 선택 시 욕실 1·욕실 2를 따로 설정합니다.</b>' : '') + '</p></div>' + (inCart ? '<span class="tag">담김</span>' : '') + '</div>';
+
+    if(two){
+      html += '<div class="bathslots" role="tablist" aria-label="욕실 선택">' +
+        [1,2].map(function(n){
+          var sn = bathSelection(n);
+          var on = slot === n;
+          return '<button type="button" class="bathslot' + (on ? ' on' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-act="bath-slot" data-v="' + n + '">' +
+            '<b>욕실 ' + n + (n === 1 ? ' (공용 욕실)' : ' (안방 욕실)') + '</b>' +
+            '<span>' + sn.tile.label + ' · ' + won(sn.per) + '</span></button>';
+        }).join('') + '</div>' +
+        '<p class="bathslot-note">욕실 1·2는 각각 독립 설정입니다. 위에서 욕실을 고른 뒤 아래에서 타일·도기·수전·상부장을 바꾸면 그 욕실에만 적용됩니다.</p>' +
+        '<div class="bathslot-head"><b>욕실 ' + slot + (slot === 1 ? ' (공용 욕실)' : ' (안방 욕실)') + ' 설정</b></div>';
+    }
 
     html += '<div class="optgroup"><span class="group-label">1. 타일 규격 (800×800 대형 타일은 제외)</span><div class="opts" role="group" aria-label="욕실 타일 규격">' +
       BATH_TILES.map(function(t){
-        var on = st.tile === t.v;
-        return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-act="bath-opt" data-field="tile" data-v="' + t.v + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + t.label + (t.add ? ' +' + fmt(t.add) + '/곳' : ' · 기본') + '</button>';
+        var on = unit.tile === t.v;
+        return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-act="bath-opt" data-field="tile" data-v="' + t.v + '" data-slot="' + slot + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + t.label + (t.add ? ' +' + fmt(t.add) + '/곳' : ' · 기본') + '</button>';
       }).join('') + '</div></div>';
     html += '<p class="brk"><b>' + sel.tile.label + '</b> · 시공 난이도 <b>' + sel.tile.diff + '</b> · 인건비 <b>' + sel.tile.labor + '</b>' + (sel.tile.add > 0 ? ' · 1곳당 +' + won(sel.tile.add) : ' · 기본 포함') + '</p>';
 
-    html += bathGroupHtml('basin',        '2. 세면기 — 사진을 보고 선택', BATH_BASIN,         st.basin,        false);
-    html += bathGroupHtml('toilet',       '3. 양변기 — 사진을 보고 선택', BATH_TOILET,        st.toilet,       false);
-    html += bathGroupHtml('faucetBasin',  '4. 세면대 수전 — 사진을 보고 선택', BATH_FAUCET_BASIN,  st.faucetBasin,  false);
-    html += bathGroupHtml('faucetShower', '5. 샤워·욕조 수전 — 사진을 보고 선택', BATH_FAUCET_SHOWER, st.faucetShower, false);
-    html += bathGroupHtml('cabinet',      '6. 상부장 (거울장·슬라이드장) — 사진을 보고 선택', BATH_CABINET,       st.cabinet,      true);
+    html += bathGroupHtml('basin',        '2. 세면기 — 사진을 보고 선택', BATH_BASIN,         unit.basin,        false, unit, slot);
+    html += bathGroupHtml('toilet',       '3. 양변기 — 사진을 보고 선택', BATH_TOILET,        unit.toilet,       false, unit, slot);
+    html += bathGroupHtml('faucetBasin',  '4. 세면대 수전 — 사진을 보고 선택', BATH_FAUCET_BASIN,  unit.faucetBasin,  false, unit, slot);
+    html += bathGroupHtml('faucetShower', '5. 샤워·욕조 수전 — 사진을 보고 선택', BATH_FAUCET_SHOWER, unit.faucetShower, false, unit, slot);
+    html += bathGroupHtml('cabinet',      '6. 상부장 (거울장·슬라이드장) — 사진을 보고 선택', BATH_CABINET,       unit.cabinet,      true, unit, slot);
 
-    html += '<p class="brk"><b>선택한 조합 (1곳당)</b><br>' +
+    html += '<p class="brk"><b>선택한 조합 ' + (two ? '(욕실 ' + slot + ' · 1곳당)' : '(1곳당)') + '</b><br>' +
       '세면기 ' + sel.bs.brand + ' ' + sel.bs.model + (sel.bs.add ? ' (' + wonSigned(sel.bs.add) + ')' : ' · 기본') + '<br>' +
       '양변기 ' + sel.tl.brand + ' ' + sel.tl.model + (sel.tl.add ? ' (' + wonSigned(sel.tl.add) + ')' : ' · 기본') + '<br>' +
       '세면대 수전 ' + sel.fb.brand + ' ' + sel.fb.model + (sel.fb.add ? ' (' + wonSigned(sel.fb.add) + ')' : ' · 기본') + '<br>' +
@@ -2525,8 +2830,22 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
       '기본 2,600,000원 + 옵션 ' + wonSigned(sel.optAdd + sel.tile.add) + ' = <b>' + won(sel.per) + '</b>/곳' +
       (sel.tile.add ? '<br>타일 옵션 ' + won(sel.tile.add) + ' 포함' : '') + '</p>';
 
+    if(two){
+      html += '<div class="bathsumtwo" id="bathTwoSummary">' +
+        [1,2].map(function(n){
+          var sn = bathSelection(n);
+          var on = slot === n;
+          return '<div class="bsrow' + (on ? ' on' : '') + '"><span><b>욕실 ' + n + (n === 1 ? ' (공용 욕실)' : ' (안방 욕실)') + '</b> · ' + bathUnitOptText(sn) + '</span><b>' + won(sn.per) + '</b></div>';
+        }).join('') +
+        '<div class="bsrow total"><span>욕실 2곳 합계</span><b>' + won(sel1.per + sel2.per) + '</b></div>' +
+        '</div>';
+    }
+
+    var footUnit = two
+      ? '욕실 1 ' + won(sel1.per) + ' + 욕실 2 ' + won(sel2.per) + ' · 선택 2곳'
+      : '1곳당 ' + won(sel.per) + ' · 선택 ' + st.qty + '곳';
     html += '<div class="p-foot">' + stepperHtml('bathroom') +
-      '<div class="p-amt"><span class="p-unit">1곳당 ' + won(sel.per) + ' · 선택 ' + st.qty + '곳</span><b id="amt-bathroom">' + won(info.amount) + '</b></div></div>';
+      '<div class="p-amt"><span class="p-unit">' + footUnit + '</span><b id="amt-bathroom">' + won(info.amount) + '</b></div></div>';
 
     if(st.qty === 0){
       html += '<p class="hint warn">욕실 수량을 1~2곳으로 올려 주세요.</p>';
@@ -2609,11 +2928,9 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
           '<div id="floorCalc">' + floorCalcHtml() + '</div>';
       }
       body += '<button type="button" class="switchrow" role="switch" aria-checked="' + (state.floorRemove ? 'true' : 'false') + '" data-act="floor-remove">' +
-        '<span class="sw-text"><b>기존 마루 철거 포함</b><span>켜면 철거·폐기물이 공통 작업비에 반영됩니다</span></span>' +
-        '<span class="switch" aria-hidden="true"><span></span></span></button>';
-      if(state.floorRemove){
-        body += '<p class="brk" id="floorRemoveNote">' + floorRemoveNoteHtml() + '</p>';
-      }
+        '<span class="sw-text"><b>기존 마루 철거 포함</b><span>켜면 철거비와 공통비(폐기물·보양)가 공급가 합계에 반영됩니다</span></span>' +
+        '<span class="switch" aria-hidden="true"><span></span></span></button>' +
+        '<p class="brk" id="floorRemoveNote">' + floorRemoveNoteHtml() + '</p>';
     } else if(id === 'molding'){
       var mCur = optOf(OPT.molding, st.opt);
       var mManual = state.touched.molding && st.qty !== qtyDef('molding');
@@ -2713,7 +3030,29 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
       body += '<div class="optgroup"><span class="group-label">형태</span><div class="opts" role="group" aria-label="싱크대 형태">' + OPT.sinkShape.map(function(o9){
         return chipBtn(id, o9.v, o9.label + ' · m당 ' + fmt(o9.rate) + '원', st.opt === o9.v, 'opt');
       }).join('') + '</div></div>';
-      body += '<p class="brk">상·하부장 + 인조대리석 상판 + 기본 싱크볼·수전 포함<br>현재 길이 <b>' + st.qty.toFixed(1) + 'm (' + Math.round(st.qty / 0.3) + '자)</b> · 선택 색상 <b>' + sinkColorName() + '</b></p>';
+      body += '<div class="sinklen-row">' +
+        '<label for="sinkLenInput"><b>싱크대 길이 직접 입력</b></label>' +
+        '<span class="sinklen-box"><input class="inp" type="number" id="sinkLenInput" data-bind="sinkLen" min="1.2" max="6" step="0.1" inputmode="decimal" value="' + st.qty.toFixed(1) + '" aria-label="싱크대 길이 직접 입력 (1.2~6.0m, 0.1m 단위)"><span>m</span></span>' +
+        '<span class="qv">현재 ' + st.qty.toFixed(1) + 'm (' + Math.round(st.qty / 0.3) + '자)</span>' +
+        '<p class="hint">입력 가능 범위 <b>1.2~6.0m</b> · <b>0.1m 단위</b>로 반올림 적용(예: 2.74 → 2.7m) · ± 버튼은 0.3m씩 조절 · 선택 색상 <b>' + sinkColorName() + '</b></p>' +
+        '</div>';
+      body += sinkMeasureHtml();
+      body += '<div class="sink-specs">' +
+        '<div class="specsplit in"><h5>포함 사양</h5><ul>' +
+          '<li>상·하부장 수납장 (선택 색상 ' + sinkColorName() + ')</li>' +
+          '<li>인조대리석 상판</li>' +
+          '<li>기본 싱크볼 · 기본 수전</li>' +
+          '<li>기존 싱크대 철거 · 폐기물 반출</li>' +
+          '<li>설치 · 배수 연결 · 실리콘 마감</li>' +
+        '</ul></div>' +
+        '<div class="specsplit"><h5>별도 · 제외 사양</h5><ul>' +
+          '<li>후드</li>' +
+          '<li>쿡탑 (가스·인덕션)</li>' +
+          '<li>주방 벽타일 (별도 ‘주방 벽 타일 교체’ 항목에서 담기)</li>' +
+          '<li>싱크볼·수전 업그레이드 (별도 ‘싱크볼·수전 업그레이드’ 항목에서 선택)</li>' +
+        '</ul></div>' +
+        '</div>';
+      body += '<p class="brk"><b>싱크대 교체 기준</b> · 길이 × 형태별 m당 단가(일자형 1,150,000원 · ㄱ자형 1,250,000원 · ㄷ자형 1,350,000원)로 계산합니다.<br>현재 길이 <b>' + st.qty.toFixed(1) + 'm</b> · 선택 색상 <b>' + sinkColorName() + '</b> · 후드·쿡탑·주방 벽타일은 포함되지 않습니다.</p>';
       sub = M.sub + ' · 선택 색상 ' + sinkColorName();
     } else if(id === 'sinkUpgrade'){
       var suiR = sinkUpSel(st);
@@ -2819,7 +3158,18 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
     } else if(id === 'livingLight'){
       body += '<p class="brk">LED 거실등 · 설치 포함 · 거실 메인 조명 교체</p>';
     } else if(id === 'downlight'){
-      body += '<p class="brk">다운라이트 교체 · 개당 38,000원 · 기존 등 철거·설치 포함</p>';
+      var dlCur = optOf(DOWNLIGHT_TYPES, st.opt);
+      body += '<div class="optgroup"><span class="group-label">시공 방식 <small>현장 조건에 따라 가능 여부가 달라집니다</small></span><div class="opts" role="group" aria-label="매립등 시공 방식">' +
+        DOWNLIGHT_TYPES.map(function(dlo){
+          return chipBtn('downlight', dlo.v, dlo.label + ' · 개당 ' + fmt(dlo.rate) + '원', dlCur.v === dlo.v, 'opt');
+        }).join('') + '</div></div>';
+      body += '<div class="calcbox">' +
+        '<div class="calc-row"><span>선택 방식</span><b>' + dlCur.label + '</b></div>' +
+        '<div class="calc-row"><span>단가</span><b>개당 ' + won(dlCur.rate) + ' <small>' + dlCur.short + '</small></b></div>' +
+        '<div class="calc-row"><span>수량</span><b>' + st.qty + '개</b></div>' +
+        '<div class="calc-row total"><span>매립등 금액</span><b>' + won(info.amount) + '</b></div>' +
+        '</div>';
+      body += '<p class="brk"><b>기존 위치 교체</b> — 기존 매립등 철거 + 새 매립등 설치 · 개당 38,000원<br><b>신설 타공·배선</b> — 천장 타공·전선 배선 신설 기준 · 개당 55,000원<br><b>현장 확인·별도 비용 조건</b> — 천장 구조(콘크리트 천장·우물천장·석고보드 보강 여부), 기존 배선 활용 가능 여부, 장거리 배선·분전함 증설·스위치 추가 여부에 따라 현장 실측 후 별도 비용이 발생할 수 있습니다. 신설은 현장 확인 후 최종 금액을 안내드립니다.</p>';
     } else if(id === 'shoecab'){
       body += '<p class="brk">현관 신발장 2.4m 기준 · 제작·설치 포함<br>하부 띄움 + 센서 간접조명(150,000원)은 바로 위 항목에서 함께 담을 수 있습니다.</p>';
     } else if(id === 'fridgeCab'){
@@ -2895,7 +3245,7 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
     }).join('');
   }
 
-  /* 단계 표시 바: 01 고객·현장 → 02 집 조건 → 03 공정 쇼핑 → 04 견적서 전송 */
+  /* 단계 표시 바: 01 고객·현장 → 02 집 조건 → 03 공정 쇼핑 → 04 링크 복사/공유 */
   function renderSteps(){
     var c = state.customer || {};
     var hasCust = !!(String(c.name || '').trim() || String(c.phone || '').trim() || String(c.addr || '').trim());
@@ -2963,6 +3313,7 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
     $('#bbVat').textContent = '부가세 포함 ' + won(res.total);
 
     if(!$('#sheet').hidden) renderSheet();
+    if(draftReady && !draftSuppress) saveDraft();
   }
 
   /* ────────────────────────────── 렌더 : 견적서 시트 ────────────────────────────── */
@@ -2987,10 +3338,14 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
       '</div><p class="sheet-date">작성일 ' + todayStr() + ' · 모든 금액 부가세 별도 기준</p>';
 
     var items = '<h3 class="sec">담은 공정<small>' + res.lines.length + '개</small></h3><div class="qlist">' + res.lines.map(function(l){
+      var subsHtml = (l.subLines && l.subLines.length) ? l.subLines.map(function(sb){
+        return '<div class="qsub"><span><b>' + sb.label + '</b> · ' + sb.spec + '</span><b>' + won(sb.amount) + '</b></div>';
+      }).join('') : '';
       return '<div class="qrow">' +
         '<div class="qname">' + l.name + '<span>' + l.optLabel + '</span></div>' +
         '<div class="qamt">' + won(l.amount) + '</div>' +
         '<div class="qmeta">수량: ' + l.qtyText + ' · ' + l.unitLine + '</div>' +
+        subsHtml +
         (l.details.length ? '<div class="qdetail">' + l.details.join('<br>') + '</div>' : '') +
         '</div>';
     }).join('') + '</div>';
@@ -3128,6 +3483,157 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
     if(amt) amt.textContent = won(coatTotal().amount);
   }
 
+  /* ────────────────────────────── 싱크대 길이 직접 입력 / 임시 저장(localStorage) ────────────────────────────── */
+  function commitSinkLen(raw){
+    var v = parseFloat(String(raw == null ? '' : raw).replace(',', '.'));
+    if(!isFinite(v)){ renderCatalog(); return false; }
+    var orig = v;
+    v = Math.round(v * 10) / 10;
+    var c = QTY.sink;
+    if(v < c.min) v = c.min;
+    if(v > c.max) v = c.max;
+    state.prod.sink.qty = v;
+    state.touched.sink = true;
+    renderCatalog(); renderSummaries();
+    if(Math.abs(v - orig) > 1e-9) toast('싱크대 길이를 ' + v.toFixed(1) + 'm로 조정했어요 (입력 범위 1.2~6.0m · 0.1m 단위)');
+    return true;
+  }
+
+  var DRAFT_KEY = 'kuminbang_estimate_draft_v1';
+  var draftReady = false;
+  var draftSuppress = false;
+  function hasCartItems(){
+    for(var k in state.cart){ if(Object.prototype.hasOwnProperty.call(state.cart, k) && state.cart[k]) return true; }
+    return false;
+  }
+  function storageGet(){
+    try{ if(typeof localStorage !== 'undefined' && localStorage && localStorage.getItem) return localStorage.getItem(DRAFT_KEY); }catch(e){}
+    return null;
+  }
+  function storageSet(v){
+    try{ if(typeof localStorage !== 'undefined' && localStorage && localStorage.setItem){ localStorage.setItem(DRAFT_KEY, v); return true; } }catch(e){}
+    return false;
+  }
+  function storageDel(){
+    try{ if(typeof localStorage !== 'undefined' && localStorage && localStorage.removeItem){ localStorage.removeItem(DRAFT_KEY); return true; } }catch(e){}
+    return false;
+  }
+  function draftSnapshot(){
+    return {
+      v: 1, seq: seq,
+      area: state.area, space: state.space, reside: state.reside, region: state.region,
+      floorRemove: !!state.floorRemove, floorMode: state.floorMode,
+      floorRooms: state.floorRooms, extraFilms: state.extraFilms, coatRooms: state.coatRooms,
+      filmColor: state.filmColor, sinkColor: state.sinkColor,
+      customer: state.customer, cart: state.cart, touched: state.touched, prod: state.prod
+    };
+  }
+  function saveDraft(){
+    var ok = storageSet(JSON.stringify(draftSnapshot()));
+    var stt = byId('draftStatus');
+    if(stt) stt.textContent = ok ? '자동 저장됨 · 이 기기 브라우저에만' : '임시 저장 불가 환경 (브라우저 저장 차단)';
+    return ok;
+  }
+  function restoreDraft(){
+    var raw = storageGet();
+    if(!raw) return false;
+    var o = null;
+    try{ o = JSON.parse(raw); }catch(e){ o = null; }
+    if(!o || typeof o !== 'object' || o.v !== 1) return false;
+    try{
+      if(typeof o.area === 'number' && isFinite(o.area)) state.area = clamp(Math.round(o.area), 10, 80);
+      if(o.space && ['apt','house','store'].indexOf(o.space) >= 0) state.space = o.space;
+      if(o.reside && ['empty','living'].indexOf(o.reside) >= 0) state.reside = o.reside;
+      if(o.region && ['gwangju','jeonnam'].indexOf(o.region) >= 0) state.region = o.region;
+      state.floorRemove = !!o.floorRemove;
+      if(o.floorMode === 'part' || o.floorMode === 'all') state.floorMode = o.floorMode;
+      if(Array.isArray(o.floorRooms) && o.floorRooms.length){
+        state.floorRooms = o.floorRooms.map(function(r, idx){
+          return {id: String(r.id || ('fr' + (idx + 1))), name: String(r.name || ('공간 ' + (idx + 1))), w: num(r.w), h: num(r.h)};
+        });
+      }
+      if(Array.isArray(o.extraFilms) && o.extraFilms.length){
+        state.extraFilms = o.extraFilms.map(function(f, idx){
+          return {id: String(f.id || ('xf' + (idx + 1))), name: String(f.name || ''), w: num(f.w), h: num(f.h)};
+        });
+      }
+      if(Array.isArray(o.coatRooms) && o.coatRooms.length){
+        state.coatRooms = o.coatRooms.map(function(r, idx){
+          return {id: String(r.id || ('cr' + (idx + 1))), name: String(r.name || ('공간 ' + (idx + 1))), w: num(r.w), h: num(r.h), wall: r.wall !== false};
+        });
+      }
+      if(typeof o.filmColor === 'string' && o.filmColor) state.filmColor = o.filmColor;
+      if(typeof o.sinkColor === 'string' && o.sinkColor) state.sinkColor = o.sinkColor;
+      if(o.customer && typeof o.customer === 'object'){
+        state.customer = {
+          name: String(o.customer.name || ''), phone: String(o.customer.phone || ''),
+          region: String(o.customer.region || ''), addr: String(o.customer.addr || ''),
+          when: String(o.customer.when || '')
+        };
+      }
+      if(o.prod && typeof o.prod === 'object'){
+        Object.keys(state.prod).forEach(function(id){
+          var src = o.prod[id];
+          if(!src || typeof src !== 'object') return;
+          Object.keys(src).forEach(function(k){
+            if(k === '__proto__' || k === 'constructor' || k === 'prototype') return;
+            state.prod[id][k] = (src[k] && typeof src[k] === 'object') ? JSON.parse(JSON.stringify(src[k])) : src[k];
+          });
+        });
+      }
+      migrateBathState();
+      wpCounts(state.prod.windowPart);
+      /* 필수 수량값 안전 보정 */
+      Object.keys(QTY).forEach(function(id){
+        if(!state.prod[id]) return;
+        var qv = Number(state.prod[id].qty);
+        if(!isFinite(qv)) qv = (DEFAULT_PROD_SNAPSHOT && DEFAULT_PROD_SNAPSHOT[id]) ? DEFAULT_PROD_SNAPSHOT[id].qty : QTY[id].min;
+        state.prod[id].qty = clamp(qv, QTY[id].min, QTY[id].max);
+      });
+      state.prod.bathroom.qty = clamp(Math.round(Number(state.prod.bathroom.qty) || 0), 0, 2);
+      if(typeof o.seq === 'number' && isFinite(o.seq)) seq = Math.max(10, Math.round(o.seq));
+      state.cart = {};
+      if(o.cart && typeof o.cart === 'object'){
+        var validIds = {};
+        allLineIds().forEach(function(id){ validIds[id] = 1; });
+        Object.keys(o.cart).forEach(function(k){ if(o.cart[k] && validIds[k]) state.cart[k] = true; });
+      }
+      state.touched = (o.touched && typeof o.touched === 'object') ? o.touched : {};
+      state.bathSlot = 1;
+      return true;
+    }catch(e){ return false; }
+  }
+  function updateDraftStatus(mode){
+    var stt = byId('draftStatus');
+    if(!stt) return;
+    if(mode === 'restored') stt.textContent = '이전 임시 저장을 복원했어요 · 이 기기 브라우저에만';
+    else if(mode === 'cleared') stt.textContent = '삭제됨 · 처음 상태로 초기화했어요';
+    else if(mode === 'saved') stt.textContent = '자동 저장됨 · 이 기기 브라우저에만';
+  }
+  function resetToDefaults(){
+    var def = JSON.parse(DEFAULT_STATE_JSON);
+    state.space = def.space; state.area = def.area; state.reside = def.reside; state.region = def.region;
+    state.floorRemove = def.floorRemove; state.floorMode = def.floorMode;
+    state.floorRooms = def.floorRooms; state.extraFilms = def.extraFilms; state.coatRooms = def.coatRooms;
+    state.filmColor = def.filmColor; state.sinkColor = def.sinkColor;
+    state.customer = def.customer; state.cart = {}; state.touched = {}; state.prod = def.prod;
+    state.tab = 'wall'; state.bathSlot = 1; seq = 10;
+  }
+  function clearDraftAndReset(){
+    if($('#sheet') && !$('#sheet').hidden) closeSheet();
+    draftSuppress = true;
+    resetToDefaults();
+    syncSetup();
+    renderTabs();
+    renderCatalog();
+    renderSummaries();
+    storageDel();
+    draftSuppress = false;
+    updateDraftStatus('cleared');
+    toast('임시 저장을 삭제하고 계산기를 초기화했어요.');
+  }
+  var DEFAULT_PROD_SNAPSHOT = JSON.parse(JSON.stringify(JSON.parse(DEFAULT_STATE_JSON).prod));
+
   /* ────────────────────────────── 이벤트 ────────────────────────────── */
   function setArea(v){
     v = clamp(Math.round(v), 10, 80);
@@ -3208,30 +3714,38 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
     if(act === 'film-color'){ state.filmColor = v; renderCatalog(); renderSummaries(); return; }
     if(act === 'sink-color'){ state.sinkColor = v; renderCatalog(); renderSummaries(); return; }
 
+    if(act === 'bath-slot'){
+      state.bathSlot = (v === '2' && state.prod.bathroom.qty >= 2) ? 2 : 1;
+      renderCatalog(); renderSummaries(); return;
+    }
     if(act === 'bath-opt'){
       var field = el.getAttribute('data-field');
+      var bSlot = parseInt(el.getAttribute('data-slot'), 10);
+      if(bSlot !== 2) bSlot = (state.prod.bathroom.qty >= 2 && state.bathSlot === 2) ? 2 : 1;
+      var bUnit = bathUnit(bSlot);
       if(field === 'cabSize'){
-        var cbNow = optOf(BATH_CABINET, state.prod.bathroom.cabinet);
+        var cbNow = optOf(BATH_CABINET, bUnit.cabinet);
         var want = parseInt(v, 10);
         var valid = false;
         (cbNow.sizes || []).forEach(function(s){ if(s.v === want) valid = true; });
-        if(valid) state.prod.bathroom.cabSize = want;
+        if(valid) bUnit.cabSize = want;
       } else if(field === 'cabinet'){
-        state.prod.bathroom.cabinet = v;
+        bUnit.cabinet = v;
         var cbNew = optOf(BATH_CABINET, v);
         var defSz = cabSizeOf(cbNew, null);
-        state.prod.bathroom.cabSize = defSz ? defSz.v : 1200;
+        bUnit.cabSize = defSz ? defSz.v : 1200;
       } else if(field === 'faucet'){
         /* 구버전 통합 수전 버튼(f1~f6) 호환 — 분리된 세면대·샤워 수전으로 동시 적용 */
         var lgF = BATH_LEGACY_FAUCET[v] || BATH_LEGACY_FAUCET.f1;
-        state.prod.bathroom.faucetBasin = lgF.basin;
-        state.prod.bathroom.faucetShower = lgF.shower;
-        delete state.prod.bathroom.faucet;
+        bUnit.faucetBasin = lgF.basin;
+        bUnit.faucetShower = lgF.shower;
+        delete bUnit.faucet;
       } else {
-        state.prod.bathroom[field] = v;
+        bUnit[field] = v;
       }
       renderCatalog(); renderSummaries(); return;
     }
+    if(act === 'draft-clear'){ clearDraftAndReset(); return; }
 
     if(act === 'fr-add'){
       seq++;
@@ -3317,6 +3831,10 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
       if(LINKED[id]) state.touched[id] = true;
       if(id === 'bathJendai') state.touched.bathJendai = true;
       if(id === 'bathroom' && !state.touched.bathJendai) state.prod.bathJendai.qty = clamp(st2.qty, 1, 2);
+      if(id === 'bathroom'){
+        if(st2.qty >= 2) ensureBath2();
+        else state.bathSlot = 1;
+      }
       if(id === 'bathroom' && st2.qty === 0 && state.cart.bathroom) delete state.cart.bathroom;
       renderCatalog(); renderSummaries(); return;
     }
@@ -3398,12 +3916,17 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
       if(qta2) qta2.value = buildQuoteText();
       updateSendLinks();
       renderSteps();
+      if(draftReady && !draftSuppress) saveDraft();
     }
   });
 
   document.addEventListener('change', function(e){
     var el = e.target;
     if(!el || !el.getAttribute) return;
+    if(el.getAttribute('data-bind') === 'sinkLen'){
+      commitSinkLen(el.value);
+      return;
+    }
     if(el.getAttribute('data-bind') === 'area'){
       var cv = parseInt(el.value, 10);
       if(!isFinite(cv)) cv = state.area;
@@ -3429,6 +3952,7 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
 
   /* ────────────────────────────── 시작 ────────────────────────────── */
   function init(){
+    var restored = restoreDraft();
     migrateBathState();
     wpCounts(state.prod.windowPart);
     var lg = $('#brandLogo');
@@ -3437,8 +3961,20 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
     if(hp && IMG.hero) hp.src = IMG.hero;
     applyArea();
     syncSetup();
+    draftSuppress = true;
     renderCatalog();
     renderSummaries();
+    draftSuppress = false;
+    draftReady = true;
+    if(restored) updateDraftStatus('restored');
+  }
+  if(typeof window !== 'undefined' && window && window.addEventListener){
+    window.addEventListener('beforeunload', function(e){
+      if(!hasCartItems()) return;
+      e.preventDefault();
+      e.returnValue = '';
+      return '';
+    });
   }
   init();
 
@@ -3458,6 +3994,16 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
     coatTotal: coatTotal,
     xfAmount: xfAmount,
     bathSelection: bathSelection,
+    ensureBath2: ensureBath2,
+    bathUnit: bathUnit,
+    floorRemoveImpact: floorRemoveImpact,
+    floorTierInfo: floorTierInfo,
+    sinkMeasureHtml: sinkMeasureHtml,
+    commitSinkLen: commitSinkLen,
+    saveDraft: saveDraft,
+    restoreDraft: restoreDraft,
+    clearDraftAndReset: clearDraftAndReset,
+    hasCartItems: hasCartItems,
     buildQuoteText: buildQuoteText,
     buildSmsText: buildSmsText,
     smsHref: smsHref,
