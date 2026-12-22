@@ -331,6 +331,55 @@
   .hx-cat{width:100%;min-height:46px;margin-top:10px;background:var(--key);border-color:var(--key);color:var(--on-key);font-size:13.5px}
   .hx-cat-note a{color:var(--accent);font-weight:800;text-decoration:underline;text-underline-offset:2px}
 
+  /* 싱크대 교체 — 한 세트 구성 통합 카드 (① 도어 → ② 상판 → ③ 미리보기 → ④ 형태·길이) */
+  .sinkset{gap:10px}
+  .ss-onetag{display:inline-block;font-size:11px;font-weight:800;color:var(--accent);background:var(--key-soft);border:1px solid var(--note-line);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px;letter-spacing:0}
+  .ss-step{display:flex;flex-direction:column;gap:10px;padding:2px 0}
+  .ss-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .ss-title{font-size:14.5px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--text)}
+  .ss-ok{margin-left:auto;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--fill);color:var(--quiet);border:1px solid var(--line);line-height:1.15;white-space:nowrap}
+  .ss-ok.on{background:var(--key-soft);color:var(--green);border-color:var(--note-line)}
+  .ss-desc{font-size:12px;color:var(--quiet);line-height:1.5;margin:-4px 0 0}
+  .ss-div{height:1px;border:0;background:var(--line);margin:4px 0 0}
+  .ss-step .sw-note{margin-top:0}
+  .ss-sum{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:var(--fill);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.4}
+  .ss-sum-k{font-size:10.5px;font-weight:800;color:var(--quiet);border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--card);line-height:1.3}
+  .ss-sum-i{color:var(--quiet)}
+  .ss-sum-i b{color:var(--text);font-weight:700}
+  .ss-sum-i.off b{color:var(--amber)}
+  .ss-need{font-size:12px;font-weight:700;color:var(--amber);text-align:center;margin-top:-4px;line-height:1.4}
+  .addbtn.needsel{opacity:.42;cursor:not-allowed}
+  .addbtn.needsel:active{transform:none}
+
+  /* 하넥스 상판 동적 추천 안내줄 */
+  .hx-recline{display:flex;flex-direction:column;gap:2px;background:var(--key-soft);border:1px solid var(--note-line);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.5}
+  .hx-recline.empty{background:var(--fill);border-style:dashed;border-color:var(--note-line);color:var(--quiet)}
+  .hx-rec-k{font-size:11.5px;color:var(--quiet)}
+  .hx-rec-k b{color:var(--text);font-weight:800}
+  .hx-rec-list{font-size:13px;font-weight:800;color:var(--accent);line-height:1.45}
+  .hx-rec-tip{font-size:11.5px;color:var(--quiet);line-height:1.45}
+
+  /* 실시간 싱크대 매칭 미리보기 */
+  .pv-card{display:flex;flex-direction:column;gap:8px;width:100%;min-width:0}
+  .pv-stage{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#e9e4dc;width:100%;max-width:760px;margin:0 auto;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .04)}
+  .pv-svg{display:block;width:100%;height:auto}
+  .pv-over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;text-align:center;pointer-events:none}
+  .pv-over span{background:rgb(28 27 24 / .80);color:#F7F2E8;font-size:12.5px;font-weight:700;line-height:1.45;padding:9px 13px;border-radius:11px;max-width:92%}
+  .pv-over.pv-part{inset:auto;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;padding:0}
+  .pv-over.pv-part span{font-size:12px;padding:7px 12px;white-space:nowrap}
+  .pv-over.pv-part.pv-over-top{top:62%}
+  .pv-over.pv-part.pv-over-door{top:74%}
+  .pv-meta{display:flex;justify-content:center;margin-top:2px}
+  .pv-badge{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 6px;background:var(--key-soft);border:1px solid var(--note-line);border-radius:999px;padding:7px 14px;font-size:12px;color:var(--quiet);line-height:1.45;text-align:center}
+  .pv-badge b{color:var(--text);font-weight:800}
+  .pv-badge .off{color:var(--amber);font-weight:700}
+  .pv-sep{color:var(--faint)}
+  .pv-note{text-align:center;font-size:11.5px;color:var(--quiet);line-height:1.45}
+  @media (max-width:520px){
+    .pv-over span{font-size:11.5px;padding:8px 11px}
+    .pv-over.pv-part span{font-size:11px;padding:6px 10px}
+  }
+
   /* 욕실 카탈로그 사진 선택 */
   .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   @media (min-width:660px){ .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))} }
@@ -1135,10 +1184,10 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
 
   /* 싱크대 상판 8종 — 현대L&C 하넥스(Hanex) 인조대리석 공식 카탈로그/유통사 실제 색상 칩 이미지 (2026-12-22)
      싱크대 교체 금액에 인조대리석 상판이 포함되어 있어 8종 모두 추가금 없음(0원) · 상판 선택은 색상·디자인 지정만 반영한다.
-     D-047 크림 치즈는 예림보드 SM-02 매트 밀크화이트와 1:1 톤온톤 추천. */
+     추천 배지는 고정이 아니라 1번에서 선택한 싱크대 도어 색상(HANEX_RECS)에 맞춰 2~3종이 동적으로 바뀐다. */
   var HANEX_TOPS = [
-    {v:'t508',  code:'T-508',  name:'크림 화이트',     mood:'톤온톤 추천 · 깔끔한 무지',   img:'hanex_t508'},
-    {v:'d047',  code:'D-047',  name:'크림 치즈',       mood:'톤온톤 추천 · 따뜻한 크림',   img:'hanex_d047', rec:true},
+    {v:'t508',  code:'T-508',  name:'크림 화이트',     mood:'깔끔한 크림 화이트 · 무지',   img:'hanex_t508'},
+    {v:'d047',  code:'D-047',  name:'크림 치즈',       mood:'따뜻한 크림 · 무지',          img:'hanex_d047'},
     {v:'t223',  code:'T-223',  name:'L-큐빅',          mood:'실속 화이트 · 잔잔한 칩',     img:'hanex_t223'},
     {v:'t214',  code:'T-214',  name:'L-스노우',        mood:'실속 화이트 · 은은한 잔칩',   img:'hanex_t214'},
     {v:'ct004', code:'CT-004', name:'코튼 콘크리트',   mood:'모던 포인트 · 밝은 원그레이', img:'hanex_ct004'},
@@ -1146,6 +1195,29 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
     {v:'t218',  code:'T-218',  name:'L-뷰티',          mood:'따뜻한 베이지 · 잔칩',        img:'hanex_t218'},
     {v:'t206',  code:'T-206',  name:'샤를로즈',        mood:'따뜻한 베이지 · 포인트 칩',   img:'hanex_t206'}
   ];
+
+  /* 싱크대 도어 색상 8종별 어울리는 하넥스 상판 추천 (앞에서부터 우선순위 · 2~3종)
+     도어 색상을 바꾸면 상판 섹션의 '추천' 배지·안내줄·실시간 미리보기가 즉시 갱신된다. */
+  var HANEX_RECS = {
+    matteWhite: ['t214', 't508', 'ct004'],   /* SM-01 매트 화이트 → 화이트·크림·밝은 그레이 */
+    milkWhite:  ['d047', 't508', 'ct004'],   /* SM-02 매트 밀크화이트 → 톤온톤 크림 */
+    cashmere:   ['t508', 't206', 't223'],    /* SM-03 매트 캐시미어 → 크림·웜베이지 */
+    sandBeige:  ['t508', 't223', 't206'],    /* SM-21 매트 샌드그레이 → 크림·샌드베이지 */
+    sageGreen:  ['t508', 't218', 'ct004'],   /* SM-15 매트 미스트그린 → 크림·따뜻한 베이지·밝은 그레이 */
+    naturalOak: ['t508', 't223', 't218'],    /* YPW-01 네이처 오크 → 밝은 크림·베이지 */
+    darkWood:   ['t223', 't218', 't206'],    /* PW-23 카카오월넛 → 따뜻한 베이지 */
+    grayish:    ['ct004', 't214', 'ct006']   /* SM-29 매트 듀이 그레이지 → 그레이·화이트 */
+  };
+  var HANEX_REC_TIP = {
+    matteWhite: '깨끗한 화이트 도어에는 화이트·크림·밝은 그레이 상판이 잘 어울립니다.',
+    milkWhite:  '따뜻한 밀크화이트 도어에는 톤온톤 크림 계열이 가장 부드럽습니다.',
+    cashmere:   '캐시미어 도어에는 크림·웜베이지 상판이 차분하게 이어집니다.',
+    sandBeige:  '샌드그레이 도어에는 크림·베이지 상판이 부드럽게 어울립니다.',
+    sageGreen:  '미스트그린 도어에는 크림 화이트·따뜻한 베이지·밝은 그레이가 잘 받습니다.',
+    naturalOak: '네이처 오크 도어에는 밝은 크림·베이지 상판이 자연스럽게 어울립니다.',
+    darkWood:   '카카오월넛 도어에는 따뜻한 베이지 상판이 고급스럽게 어울립니다.',
+    grayish:    '듀이 그레이지 도어에는 그레이·화이트 계열 상판이 모던하게 어울립니다.'
+  };
 
   /* 욕실: 타일 규격 — 800×800 제외, 300×600 기본 / 600×600 포세린 */
   var BATH_TILES = [
@@ -1421,8 +1493,8 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
       {id:'fr3', name:'방2', w:2.7, h:2.9}
     ],
     filmColor: 'ng2059',
-    sinkColor: 'matteWhite',
-    hanexTop: 't508',
+    sinkColor: null,      /* 싱크대 도어 색상 — 직접 선택하기 전에는 미선택(null) */
+    hanexTop: null,       /* 하넥스 상판 — 직접 선택하기 전에는 미선택(null) */
     extraFilms: [
       {id:'xf1', name:'현관 방화문 내측', w:1.0, h:2.1}
     ],
@@ -1482,6 +1554,12 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
     for(var i = 0; i < list.length; i++){ if(list[i].v === v) return list[i]; }
     return list[0];
   }
+  /* null/미선택은 목록 첫 항목으로 대체하지 않고 null을 돌려준다 (싱크대 도어 색상·하넥스 상판 직접 선택) */
+  function optOrNull(list, v){
+    if(v == null || v === '') return null;
+    for(var i = 0; i < list.length; i++){ if(list[i].v === v) return list[i]; }
+    return null;
+  }
   /* 부분 샷시 — 위치별 개수(counts) 정규화·호환 헬퍼.
      구버전 저장 상태(counts 없음 · opt/qty만 있음)도 안전하게 초기화한다. */
   function wpCounts(st){
@@ -1529,9 +1607,13 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
   function regionLabel(){ return optOf(REGION, state.region).label; }
   function filmColorObj(){ return optOf(FILM_COLORS, state.filmColor); }
   function filmColorLabel(){ var c = filmColorObj(); return c.code + ' ' + c.name; }
-  function sinkColorName(){ var c = optOf(SINK_COLORS, state.sinkColor); return c.code + ' ' + c.name; }
-  function hanexTopObj(){ return optOf(HANEX_TOPS, state.hanexTop); }
-  function hanexTopLabel(){ var t = hanexTopObj(); return t.code + ' ' + t.name; }
+  function sinkColorObj(){ return optOrNull(SINK_COLORS, state.sinkColor); }
+  function sinkColorName(){ var c = sinkColorObj(); return c ? (c.code + ' ' + c.name) : '미선택'; }
+  function hanexTopObj(){ return optOrNull(HANEX_TOPS, state.hanexTop); }
+  function hanexTopLabel(){ var t = hanexTopObj(); return t ? (t.code + ' ' + t.name) : '미선택'; }
+  function hanexRecs(){ var r = state.sinkColor ? HANEX_RECS[state.sinkColor] : null; return r ? r.slice() : []; }
+  function isHanexRec(v){ return hanexRecs().indexOf(v) >= 0; }
+  function sinkSelReady(){ return !!(sinkColorObj() && hanexTopObj()); }
   function sinkUpSel(st){
     st = st || state.prod.sinkUpgrade;
     var b = optOf(SINK_UP_BOWLS, st.bowl);
@@ -1931,7 +2013,7 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
         var hanexT = hanexTopObj();
         amount = Math.round(q * o.rate); optLabel = o.label + ' · ' + sinkColorName() + ' · 상판 하넥스 ' + hanexTopLabel(); unitLine = 'm당 ' + won(o.rate);
         qtyText = q.toFixed(1) + 'm (' + Math.round(q / 0.3) + '자)';
-        details = ['상·하부장 + 인조대리석 상판(현대L&C 하넥스(Hanex) ' + hanexTopLabel() + (hanexT.rec ? ' · 추천' : '') + ') + 기본 싱크볼·수전 포함 · ' + Math.round(q / 0.3) + '자',
+        details = ['상·하부장 + 인조대리석 상판(현대L&C 하넥스(Hanex) ' + hanexTopLabel() + ((hanexT && isHanexRec(hanexT.v)) ? ' · 추천' : '') + ') + 기본 싱크볼·수전 포함 · ' + Math.round(q / 0.3) + '자',
                    '상판 색상·디자인 선택은 추가금 없는 포함 사양입니다 · 화면·조명에 따라 실제 색과 다를 수 있어 시공 전 실물 샘플로 확인합니다.'];
         break;
 
@@ -2572,42 +2654,247 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
     return html;
   }
 
-  function sinkSwatchBlock(){
+  /* ── 싱크대 교체 한 세트 카드 ──
+     ① 도어 색상 → ② 상판 디자인(도어 색에 맞춘 동적 추천 + 공식 카탈로그) → ③ 실시간 매칭 미리보기 → ④ 형태·길이(m) → 선택 요약 & 담기
+     도어 색·상판 모두 직접 선택해야 담기가 열린다(초기값 null). 가격·계산 로직은 기존 calcItem 그대로 사용. */
+  function ssHeadHtml(num, title, chipText, done){
+    return '<div class="ss-head">' +
+      '<h4 class="ss-title">' + num + '. ' + title + '</h4>' +
+      '<span class="ss-ok' + (done ? ' on' : '') + '" data-ssok="' + num + '">' + chipText + '</span>' +
+      '</div>';
+  }
+
+  function sinkDoorSwatchHtml(){
     var cur = state.sinkColor;
-    var html = '<section class="swatchcard" aria-label="싱크대 색상">' +
-      '<div class="sw-head"><h3>싱크대 색상 (예림보드 럭스 MR)</h3><span>실제 도어재 색상 샘플 사진 · 선택한 색상이 싱크대에 적용됩니다</span></div>' +
-      '<div class="fgrid fgrid8">';
+    var html = '<div class="fgrid fgrid8" role="group" aria-label="싱크대 도어 색상">';
     SINK_COLORS.forEach(function(c){
       var on = c.v === cur;
-      html += '<button type="button" class="fopt' + (on ? ' on' : '') + '" data-act="sink-color" data-v="' + c.v + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="싱크대 색상 ' + c.code + ' ' + c.name + '">' +
+      html += '<button type="button" class="fopt' + (on ? ' on' : '') + '" data-act="sink-color" data-v="' + c.v + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="싱크대 도어 색상 ' + c.code + ' ' + c.name + '">' +
         '<span class="ph"><img src="' + (IMG[c.img] || '') + '" alt="' + c.code + ' ' + c.name + ' 색상 샘플" loading="lazy"></span>' +
         (on ? '<span class="selmark">선택</span>' : '') +
         '<span class="fcode">' + c.code + '</span><span class="fname">' + c.name + '</span><span class="fseries">' + c.series + '</span>' +
         '</button>';
     });
-    html += '</div><p class="fine sw-note">※ 예림임업 예림보드 럭스(LUX) MR 공식 제품 색상 샘플 기준 8종 · 화면·조명에 따라 실제 색과 다를 수 있어 시공 전 실물 샘플로 색상을 확인합니다.</p>' + sampleLinksHtml([SAMPLE_LINKS.sink]) + '</section>';
+    html += '</div><p class="fine sw-note">※ 예림임업 예림보드 럭스(LUX) MR 공식 제품 색상 샘플 기준 8종 · 화면·조명에 따라 실제 색과 다를 수 있어 시공 전 실물 샘플로 색상을 확인합니다.</p>' + sampleLinksHtml([SAMPLE_LINKS.sink]);
     return html;
   }
 
-  function hanexSwatchBlock(){
-    var cur = hanexTopObj().v;
-    var html = '<section class="swatchcard" aria-label="싱크대 상판 (하넥스)">' +
-      '<div class="sw-head"><h3>싱크대 상판 (현대L&C 하넥스)</h3><span>인조대리석 상판 디자인 8종 · 선택한 상판이 싱크대 교체에 포함됩니다(추가금 없음)</span></div>' +
-      '<div class="fgrid fgrid8">';
+  function hanexRecLineHtml(){
+    var sc = sinkColorObj();
+    if(!sc){
+      return '<div class="hx-recline empty" id="hanexRecLine"><span class="hx-rec-k">위에서 싱크대 도어 색상을 선택하면 어울리는 상판 추천이 표시됩니다</span></div>';
+    }
+    var recs = hanexRecs().map(function(v){ var t = optOrNull(HANEX_TOPS, v); return t ? (t.code + ' ' + t.name) : ''; }).filter(function(s){ return !!s; });
+    var tip = HANEX_REC_TIP[sc.v] || '';
+    return '<div class="hx-recline" id="hanexRecLine" data-sink="' + sc.v + '">' +
+      '<span class="hx-rec-k">선택하신 <b>' + sc.code + ' ' + sc.name + '</b> 추천 상판</span>' +
+      '<span class="hx-rec-list">' + recs.join(' · ') + '</span>' +
+      (tip ? '<span class="hx-rec-tip">' + tip + '</span>' : '') +
+      '</div>';
+  }
+
+  function hanexTopSwatchHtml(){
+    var cur = state.hanexTop;
+    var html = hanexRecLineHtml() + '<div class="fgrid fgrid8" role="group" aria-label="하넥스 상판 디자인">';
     HANEX_TOPS.forEach(function(c){
       var on = c.v === cur;
-      html += '<button type="button" class="hxopt' + (on ? ' on' : '') + '" data-act="hanex-top" data-v="' + c.v + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="하넥스 상판 ' + c.code + ' ' + c.name + (c.rec ? ' (추천)' : '') + '">' +
+      var rec = isHanexRec(c.v);
+      html += '<button type="button" class="hxopt' + (on ? ' on' : '') + (rec ? ' rec' : '') + '" data-act="hanex-top" data-v="' + c.v + '" aria-pressed="' + (on ? 'true' : 'false') + '" data-rec="' + (rec ? '1' : '0') + '" aria-label="하넥스 상판 ' + c.code + ' ' + c.name + (rec ? ' (추천)' : '') + '">' +
         '<span class="ph"><img src="' + (IMG[c.img] || '') + '" alt="현대L&C 하넥스 ' + c.code + ' ' + c.name + ' 상판 색상 칩" loading="lazy"></span>' +
-        (c.rec ? '<span class="hxbadge">추천</span>' : '') +
+        (rec ? '<span class="hxbadge">추천</span>' : '') +
         (on ? '<span class="hxsel">선택</span>' : '') +
         '<span class="fcode">' + c.code + '</span><span class="fname">' + c.name + '</span><span class="fseries">' + c.mood + '</span>' +
         '</button>';
     });
     html += '</div>' +
-      '<p class="fine sw-note">※ 현대L&C 하넥스(Hanex) 인조대리석 공식 카탈로그·유통사 색상 칩 기준 8종 · D-047 크림 치즈는 SM-02 매트 밀크화이트와 1:1 톤온톤 추천 · 화면·조명에 따라 실제 색과 다를 수 있어 시공 전 실물 샘플로 색상을 확인합니다.</p>' +
+      '<p class="fine sw-note">※ 현대L&C 하넥스(Hanex) 인조대리석 공식 카탈로그·유통사 색상 칩 기준 8종 · <b>추천</b> 배지는 1번에서 선택한 싱크대 도어 색상에 맞춰 자동으로 바뀝니다 · 화면·조명에 따라 실제 색과 다를 수 있어 시공 전 실물 샘플로 색상을 확인합니다.</p>' +
       '<a class="samplelink hx-cat" href="' + SAMPLE_LINKS.hanex.url + '" target="_blank" rel="noopener noreferrer" aria-label="현대L&C 하넥스 공식 카탈로그 바로가기 — 전체 색상 (새 창)">🔗 현대L&C 하넥스 공식 카탈로그 바로가기 ↗</a>' +
-      '<p class="samplelink-note hx-cat-note">' + esc(SAMPLE_LINKS.hanex.name) + ' 공식 페이지로 새 창에서 이동합니다.<br>제품 소개: <a href="' + SAMPLE_LINKS.hanexIntro.url + '" target="_blank" rel="noopener noreferrer">현대L&C 하넥스(Hanex)</a></p>' +
+      '<p class="samplelink-note hx-cat-note">' + esc(SAMPLE_LINKS.hanex.name) + ' 공식 페이지로 새 창에서 이동합니다.<br>제품 소개: <a href="' + SAMPLE_LINKS.hanexIntro.url + '" target="_blank" rel="noopener noreferrer">현대L&C 하넥스(Hanex)</a></p>';
+    return html;
+  }
+
+  /* 실시간 싱크대 매칭 미리보기 — 선택한 도어 색 칩(실제 샘플 이미지)과 하넥스 상판 칩을 SVG 주방 씬에 합성한다.
+     도어 미선택이면 중립 회색 도어, 상판 미선택이면 중립 상판으로 그리고 안내 오버레이를 띄운다. */
+  function sinkPreviewHtml(){
+    var door = sinkColorObj(), top = hanexTopObj();
+    var doorUrl = (door && IMG[door.img]) ? IMG[door.img] : '';
+    var topUrl = (top && IMG[top.img]) ? IMG[top.img] : '';
+    var PX = 54, PR = 746, GAP = 5, N = 4;
+    var PW = ((PR - PX) - GAP * (N - 1)) / N;
+    var i, panels = [];
+    for(i = 0; i < N; i++) panels.push({x: PX + i * (PW + GAP), y: 26,  w: PW, h: 144, rx: 3,   kind: 'upper'});
+    for(i = 0; i < N; i++) panels.push({x: PX + i * (PW + GAP), y: 364, w: PW, h: 32,  rx: 2.5, kind: 'drawer'});
+    for(i = 0; i < N; i++) panels.push({x: PX + i * (PW + GAP), y: 401, w: PW, h: 61,  rx: 2.5, kind: 'lower'});
+
+    var clips = '', skinsUp = '', skinsLo = '', shadesUp = '', shadesLo = '', handlesUp = '', handlesLo = '';
+    panels.forEach(function(q, idx){
+      clips += '<clipPath id="pvC' + idx + '"><rect x="' + q.x.toFixed(2) + '" y="' + q.y + '" width="' + q.w.toFixed(2) + '" height="' + q.h + '" rx="' + q.rx + '"/></clipPath>';
+      var skin = doorUrl
+        ? ('<g clip-path="url(#pvC' + idx + ')"><use href="#pvDoorSrc"/></g>')
+        : ('<rect x="' + q.x.toFixed(2) + '" y="' + q.y + '" width="' + q.w.toFixed(2) + '" height="' + q.h + '" rx="' + q.rx + '" fill="url(#pvNeutralDoor)"/>');
+      var shade = '<rect x="' + q.x.toFixed(2) + '" y="' + q.y + '" width="' + q.w.toFixed(2) + '" height="' + q.h + '" rx="' + q.rx + '" fill="url(#pvShade)"/>';
+      var hy = (q.kind === 'upper') ? (q.y + q.h - 16) : (q.kind === 'drawer' ? (q.y + q.h - 13) : (q.y + 10));
+      var handle = '<rect x="' + (q.x + q.w / 2 - 26).toFixed(2) + '" y="' + hy + '" width="52" height="5" rx="2.5" fill="#3b3631" fill-opacity=".78"/>';
+      if(q.kind === 'upper'){ skinsUp += skin; shadesUp += shade; handlesUp += handle; }
+      else { skinsLo += skin; shadesLo += shade; handlesLo += handle; }
+    });
+
+    var topFill = topUrl ? 'url(#pvTopPat)' : 'url(#pvNeutralTop)';
+    var defs = '<defs>' +
+      '<linearGradient id="pvWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f4ef"/><stop offset="1" stop-color="#e7e1d8"/></linearGradient>' +
+      '<linearGradient id="pvFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9d2c7"/><stop offset="1" stop-color="#c6beb1"/></linearGradient>' +
+      '<linearGradient id="pvShade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".18"/><stop offset=".45" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity=".14"/></linearGradient>' +
+      '<linearGradient id="pvUnderTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000000" stop-opacity=".22"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></linearGradient>' +
+      '<linearGradient id="pvUnderUpper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000000" stop-opacity=".15"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></linearGradient>' +
+      '<linearGradient id="pvLight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".16"/><stop offset=".55" stop-color="#ffffff" stop-opacity="0"/></linearGradient>' +
+      '<linearGradient id="pvBowl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3c8cd"/><stop offset="1" stop-color="#eff1f3"/></linearGradient>' +
+      '<linearGradient id="pvSteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9ba1a7"/><stop offset=".45" stop-color="#f1f3f5"/><stop offset="1" stop-color="#8f959b"/></linearGradient>' +
+      '<linearGradient id="pvNeutralDoor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4e0da"/><stop offset="1" stop-color="#d5d0c7"/></linearGradient>' +
+      '<linearGradient id="pvNeutralTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ddd9d3"/><stop offset="1" stop-color="#c9c4bc"/></linearGradient>' +
+      '<pattern id="pvTile" width="64" height="32" patternUnits="userSpaceOnUse"><rect width="64" height="32" fill="#f6f3ee"/><path d="M0 31.4 H64 M63.4 0 V32" stroke="#e2dcd2" stroke-width="1.2" fill="none"/></pattern>' +
+      (topUrl ? '<pattern id="pvTopPat" width="260" height="260" patternUnits="userSpaceOnUse"><image href="' + topUrl + '" width="260" height="260" preserveAspectRatio="xMidYMid slice"/></pattern>' : '') +
+      (doorUrl ? '<image id="pvDoorSrc" href="' + doorUrl + '" x="0" y="0" width="800" height="500" preserveAspectRatio="xMidYMid slice"/>' : '') +
+      clips +
+      '</defs>';
+
+    var pvAria = '선택한 도어 색상과 하넥스 상판을 적용한 주방 싱크대 미리보기 — 도어 ' + (door ? (door.code + ' ' + door.name) : '미선택') + ', 상판 ' + (top ? ('하넥스 ' + top.code + ' ' + top.name) : '미선택');
+    var svg = '<svg class="pv-svg" viewBox="0 0 800 500" role="img" aria-label="' + esc(pvAria) + '">' +
+      '<title>실시간 싱크대 매칭 미리보기</title>' +
+      defs +
+      '<rect x="0" y="0" width="800" height="500" fill="url(#pvWall)"/>' +
+      '<rect x="0" y="172" width="800" height="140" fill="url(#pvTile)"/>' +
+      '<rect x="52" y="294" width="696" height="16" fill="' + topFill + '"/>' +
+      '<rect x="52" y="294" width="696" height="16" fill="#000000" fill-opacity=".05"/>' +
+      '<polygon points="46,310 754,310 772,340 28,340" fill="' + topFill + '"/>' +
+      '<polygon points="28,340 772,340 772,358 28,358" fill="' + topFill + '"/>' +
+      '<polygon points="28,340 772,340 772,358 28,358" fill="#000000" fill-opacity=".07"/>' +
+      '<path d="M28 340 H772" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.5" fill="none"/>' +
+      '<polygon points="318,314 482,314 494,337 306,337" fill="#b7bcc2"/>' +
+      '<polygon points="326,317 474,317 484,334 316,334" fill="url(#pvBowl)"/>' +
+      '<ellipse cx="400" cy="326" rx="7" ry="3.4" fill="#7b8187"/>' +
+      '<rect x="394" y="301" width="12" height="13" rx="3" fill="url(#pvSteel)"/>' +
+      '<path d="M400 306 V258 Q400 230 372 230 Q346 230 346 254 L346 262" fill="none" stroke="url(#pvSteel)" stroke-width="9" stroke-linecap="round"/>' +
+      '<rect x="414" y="299" width="22" height="5" rx="2.5" fill="#8d9399"/>' +
+      '<rect x="50" y="22" width="700" height="152" rx="4" fill="#5f5a52"/>' +
+      skinsUp + shadesUp + handlesUp +
+      '<rect x="50" y="174" width="700" height="16" fill="url(#pvUnderUpper)"/>' +
+      '<rect x="50" y="360" width="700" height="106" fill="#5f5a52"/>' +
+      skinsLo + shadesLo + handlesLo +
+      '<rect x="50" y="360" width="700" height="11" fill="url(#pvUnderTop)"/>' +
+      '<rect x="54" y="466" width="692" height="13" fill="#322e2a"/>' +
+      '<rect x="0" y="479" width="800" height="21" fill="url(#pvFloor)"/>' +
+      '<rect x="40" y="479" width="720" height="7" fill="#000000" fill-opacity=".16"/>' +
+      '<rect x="0" y="0" width="800" height="500" fill="url(#pvLight)" pointer-events="none"/>' +
+      '</svg>';
+
+    var over = '';
+    if(!door && !top){
+      over = '<div class="pv-over"><span>도어 색상과 상판 디자인을 선택하면 미리보기가 바뀝니다</span></div>';
+    } else if(door && !top){
+      over = '<div class="pv-over pv-part pv-over-top"><span>상판을 선택해 주세요</span></div>';
+    } else if(!door && top){
+      over = '<div class="pv-over pv-part pv-over-door"><span>도어 색상을 선택해 주세요</span></div>';
+    }
+
+    var badge = '<div class="pv-meta"><span class="pv-badge">' +
+      '<span>도어: ' + (door ? '<b>' + esc(door.code + ' ' + door.name) + '</b>' : '<span class="off">미선택</span>') + '</span>' +
+      '<span class="pv-sep">·</span>' +
+      '<span>상판: ' + (top ? '<b>' + esc('하넥스 ' + top.code + ' ' + top.name) + '</b>' : '<span class="off">미선택</span>') + '</span>' +
+      '</span></div>';
+
+    return '<div class="pv-card" id="sinkPreview" data-door="' + (door ? door.v : '') + '" data-top="' + (top ? top.v : '') + '">' +
+      '<div class="pv-stage">' + svg + over + '</div>' +
+      badge +
+      '<p class="pv-note">※ 화면 색감 참고용 시뮬레이션이며, 시공 전 실물 샘플로 확인해 주세요</p>' +
+      '</div>';
+  }
+
+  function renderSinkSetCard(){
+    var st = state.prod.sink;
+    var inCart = !!state.cart.sink;
+    var info = calcItem('sink');
+    var shape = optOf(OPT.sinkShape, st.opt);
+    var door = sinkColorObj(), top = hanexTopObj();
+    var doorDone = !!door, topDone = !!top, ready = !!(door && top);
+    var need = (!ready && !inCart);
+    var doorSpec = door ? sinkColorName() : '1번에서 선택';
+    var topSpec = top ? ('하넥스 ' + hanexTopLabel()) : '2번에서 선택';
+    var html = '<article class="pcard sinkset" id="sinkSetCard" data-card="sink">';
+
+    html += '<div class="p-head"><div><h3 class="p-name">싱크대 교체 <small class="ss-onetag">한 세트 구성</small></h3>' +
+      '<p class="p-sub">' + esc(META.sink.sub) + ' · 1. 도어 색상부터 4. 길이까지 한 세트로 고르면 바로 계산됩니다</p></div>' +
+      (inCart ? '<span class="tag">담김</span>' : '') + '</div>';
+
+    /* 1. 도어 색상 */
+    html += '<section class="ss-step" id="ssStepDoor" data-step="door">' +
+      ssHeadHtml(1, '도어 색상', doorDone ? '✓ 선택됨' : '미선택', doorDone) +
+      '<p class="ss-desc">예림보드 럭스 MR 실제 도어재 색상 샘플 8종 · 선택한 색상이 싱크대 상·하부장에 적용됩니다</p>' +
+      sinkDoorSwatchHtml() +
+      '</section>' +
+      '<hr class="ss-div">';
+
+    /* 2. 상판 디자인 */
+    html += '<section class="ss-step" id="ssStepTop" data-step="top">' +
+      ssHeadHtml(2, '상판 디자인 (현대L&C 하넥스)', topDone ? '✓ 선택됨' : '미선택', topDone) +
+      '<p class="ss-desc">인조대리석 상판 디자인 8종 · 선택한 상판이 싱크대 교체에 포함됩니다(추가금 없음) · 선택한 도어 색상에 맞춰 추천 상판을 표시합니다</p>' +
+      hanexTopSwatchHtml() +
+      '</section>' +
+      '<hr class="ss-div">';
+
+    /* 3. 매칭 미리보기 */
+    html += '<section class="ss-step" id="ssStepPreview" data-step="preview">' +
+      ssHeadHtml(3, '매칭 미리보기', ready ? '✓ 적용됨' : '대기 중', ready) +
+      '<p class="ss-desc">선택한 도어 색상과 하넥스 상판을 바로 합성해 보여 드립니다 — 위에서 색을 탭하면 즉시 바뀝니다.</p>' +
+      sinkPreviewHtml() +
+      '</section>' +
+      '<hr class="ss-div">';
+
+    /* 4. 형태 · 길이(m) */
+    html += '<section class="ss-step" id="ssStepSize" data-step="size">' +
+      ssHeadHtml(4, '형태 · 길이(m)', '✓ 선택됨', true) +
+      '<div class="optgroup"><span class="group-label">형태</span><div class="opts" role="group" aria-label="싱크대 형태">' + OPT.sinkShape.map(function(o9){
+        return chipBtn('sink', o9.v, o9.label + ' · m당 ' + fmt(o9.rate) + '원', st.opt === o9.v, 'opt');
+      }).join('') + '</div></div>' +
+      '<div class="sinklen-row">' +
+        '<label for="sinkLenInput"><b>싱크대 길이 직접 입력</b></label>' +
+        '<span class="sinklen-box"><input class="inp" type="number" id="sinkLenInput" data-bind="sinkLen" min="1.2" max="6" step="0.1" inputmode="decimal" value="' + st.qty.toFixed(1) + '" aria-label="싱크대 길이 직접 입력 (1.2~6.0m, 0.1m 단위)"><span>m</span></span>' +
+        '<span class="qv">현재 ' + st.qty.toFixed(1) + 'm (' + Math.round(st.qty / 0.3) + '자)</span>' +
+        '<p class="hint">입력 가능 범위 <b>1.2~6.0m</b> · <b>0.1m 단위</b>로 반올림 적용(예: 2.74 → 2.7m) · ± 버튼은 0.3m씩 조절 · 도어 <b>' + (door ? sinkColorName() : '미선택') + '</b> · 상판 <b>' + (top ? ('하넥스 ' + hanexTopLabel()) : '미선택') + '</b></p>' +
+        '</div>' +
+      sinkMeasureHtml() +
+      '<div class="sink-specs">' +
+        '<div class="specsplit in"><h5>포함 사양</h5><ul>' +
+          '<li>상·하부장 수납장 (도어: ' + doorSpec + ')</li>' +
+          '<li>인조대리석 상판 (현대L&C 하넥스 ' + (top ? hanexTopLabel() : '2번에서 선택') + ')</li>' +
+          '<li>기본 싱크볼 · 기본 수전</li>' +
+          '<li>기존 싱크대 철거 · 폐기물 반출</li>' +
+          '<li>설치 · 배수 연결 · 실리콘 마감</li>' +
+        '</ul></div>' +
+        '<div class="specsplit"><h5>별도 · 제외 사양</h5><ul>' +
+          '<li>후드</li>' +
+          '<li>쿡탑 (가스·인덕션)</li>' +
+          '<li>주방 벽타일 (별도 ‘주방 벽 타일 교체’ 항목에서 담기)</li>' +
+          '<li>싱크볼·수전 업그레이드 (별도 ‘싱크볼·수전 업그레이드’ 항목에서 선택)</li>' +
+        '</ul></div>' +
+      '</div>' +
+      '<p class="brk"><b>싱크대 교체 기준</b> · 길이 × 형태별 m당 단가(일자형 1,150,000원 · ㄱ자형 1,250,000원 · ㄷ자형 1,350,000원)로 계산합니다.<br>현재 길이 <b>' + st.qty.toFixed(1) + 'm</b> · 도어 <b>' + (door ? sinkColorName() : '미선택') + '</b> · 상판 <b>' + (top ? ('하넥스 ' + hanexTopLabel()) : '미선택') + '</b> · 후드·쿡탑·주방 벽타일은 포함되지 않습니다.</p>' +
+      '<div class="p-foot">' + stepperHtml('sink') +
+        '<div class="p-amt"><span class="p-unit">' + info.unitLine + '</span><b id="' + amtId('sink') + '">' + won(info.amount) + '</b></div>' +
+      '</div>' +
       '</section>';
+
+    /* 선택 요약 줄 */
+    html += '<div class="ss-sum" id="sinkSelSummary">' +
+      '<span class="ss-sum-k">선택 요약</span>' +
+      '<span class="ss-sum-i' + (door ? '' : ' off') + '">도어 <b>' + esc(door ? sinkColorName() : '미선택') + '</b></span>' +
+      '<span class="ss-sum-i' + (top ? '' : ' off') + '">상판 <b>' + esc(top ? ('하넥스 ' + hanexTopLabel()) : '미선택') + '</b></span>' +
+      '<span class="ss-sum-i">형태·길이 <b>' + esc(shape.label) + ' ' + st.qty.toFixed(1) + 'm</b></span>' +
+      '</div>';
+
+    html += '<button type="button" class="addbtn ss-add' + (inCart ? ' in' : '') + (need ? ' needsel' : '') + '" id="sinkAddBtn" data-act="' + (inCart ? 'remove' : 'add') + '" data-id="sink" aria-pressed="' + (inCart ? 'true' : 'false') + '"' + (need ? ' aria-describedby="sinkNeedHint" data-need="1"' : '') + '>' + (inCart ? '담김 · 빼기' : '담기') + '</button>' +
+      (need ? '<p class="ss-need" id="sinkNeedHint">도어 색상과 상판 디자인을 먼저 선택해 주세요</p>' : '');
+
+    html += '</article>';
     return html;
   }
 
@@ -3369,13 +3656,13 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
     if(!cat) cat = CATS[0];
     var html = '<div class="cat-head"><h2>' + cat.name + '</h2><p>' + cat.desc + '</p></div>';
     if(state.tab === 'film') html += filmSwatchBlock() + renderExtraFilmCard();
-    if(state.tab === 'kitchen') html += sinkSwatchBlock() + hanexSwatchBlock();
     if(state.tab === 'entry') html += '<p class="brk cat-note"><b>현관 패키지</b> — 현관 바닥 타일 + 현관 신발장(2.4m) + 신발장 하부 띄움·센서 간접조명을 함께 담아 한 번에 시공할 수 있습니다(각 항목 따로 담기도 가능).<br><b>창호(샷시)</b> — 전체 교체는 위 집 조건의 평수에 자동 연동되고, 부분 교체는 개소별로 선택합니다.</p>';
     html += '<div class="plist">';
     ORDER.forEach(function(id){
       if(META[id].cat === state.tab){
         if(id === 'bathroom') html += renderBathroomCard();
         else if(id === 'balcony') html += renderBalconyCard();
+        else if(id === 'sink') html += renderSinkSetCard();
         else html += renderCard(id);
       }
     });
@@ -3715,8 +4002,8 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
         });
       }
       if(typeof o.filmColor === 'string' && o.filmColor) state.filmColor = o.filmColor;
-      if(typeof o.sinkColor === 'string' && o.sinkColor) state.sinkColor = o.sinkColor;
-      if(typeof o.hanexTop === 'string' && o.hanexTop) state.hanexTop = o.hanexTop;
+      state.sinkColor = (typeof o.sinkColor === 'string' && optOrNull(SINK_COLORS, o.sinkColor)) ? o.sinkColor : null;
+      state.hanexTop = (typeof o.hanexTop === 'string' && optOrNull(HANEX_TOPS, o.hanexTop)) ? o.hanexTop : null;
       if(o.customer && typeof o.customer === 'object'){
         state.customer = {
           name: String(o.customer.name || ''), phone: String(o.customer.phone || ''),
@@ -3751,6 +4038,7 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
         allLineIds().forEach(function(id){ validIds[id] = 1; });
         Object.keys(o.cart).forEach(function(k){ if(o.cart[k] && validIds[k]) state.cart[k] = true; });
       }
+      if(state.cart.sink && !sinkSelReady()) delete state.cart.sink;
       state.touched = (o.touched && typeof o.touched === 'object') ? o.touched : {};
       state.bathSlot = 1;
       state.bathNext = bathNextDefault();
@@ -4028,6 +4316,12 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
 
     if(act === 'add'){
       if(el.disabled) return;
+      if(id === 'sink' && !sinkSelReady()){
+        toast('도어 색상과 상판 디자인을 먼저 선택해 주세요');
+        var missStep = byId(!state.sinkColor ? 'ssStepDoor' : 'ssStepTop');
+        if(missStep && missStep.scrollIntoView){ try{ missStep.scrollIntoView({behavior:'smooth', block:'center'}); }catch(err){ missStep.scrollIntoView(); } }
+        return;
+      }
       if(id === 'windowPart'){
         var wstAdd = state.prod.windowPart;
         var wcntAdd = wpCounts(wstAdd);
@@ -4190,6 +4484,13 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
     floorTierInfo: floorTierInfo,
     sinkMeasureHtml: sinkMeasureHtml,
     commitSinkLen: commitSinkLen,
+    hanexRecs: hanexRecs,
+    isHanexRec: isHanexRec,
+    sinkSelReady: sinkSelReady,
+    sinkColorObj: sinkColorObj,
+    hanexTopObj: hanexTopObj,
+    sinkPreviewHtml: sinkPreviewHtml,
+    HANEX_RECS: HANEX_RECS,
     saveDraft: saveDraft,
     restoreDraft: restoreDraft,
     clearDraftAndReset: clearDraftAndReset,
