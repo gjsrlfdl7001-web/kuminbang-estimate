@@ -1091,10 +1091,10 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
     floor:[
       {v:'kcc18',   label:'KCC 장판 1.8T',      unit:42000},
       {v:'kcc22',   label:'KCC 장판 2.2T',      unit:52000},
-      {v:'kcc32',   label:'KCC 숲 도담 3.2T',   unit:64000},
+      {v:'kcc32',   label:'KCC 숲 도담 3.2T',   unit:75000},
       {v:'lx22',    label:'LX(지인) 장판 2.2T', unit:56000},
-      {v:'lx32',    label:'LX(지인) 장판 3.2T', unit:68000},
-      {v:'lx45',    label:'LX(지인) 장판 4.5T', unit:78000},
+      {v:'lx32',    label:'LX(지인) 장판 3.2T', unit:82000},
+      {v:'lx45',    label:'LX(지인) 장판 4.5T', unit:98000},
       {v:'ghwa',    label:'강화마루',            unit:86000},
       {v:'maru',    label:'일반 강마루',         unit:102000},
       {v:'maru600', label:'강마루 300×600 광폭', unit:116000}
@@ -3352,7 +3352,7 @@ var IMG = {"logo":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
       body += '<div class="opts" role="group" aria-label="바닥재">' + OPT.floor.map(function(o2){
         return chipBtn(id, o2.v, o2.label, st.opt === o2.v, 'opt');
       }).join('') + '</div>';
-      body += '<p class="brk"><b>자재비 + 시공비 포함 금액</b> · 선택한 바닥재는 평당 <b>' + won(fo.unit) + '</b> (자재비+시공비 포함) 기준으로 계산됩니다.</p>';
+      body += '<p class="brk"><b>자재비 + 시공비 포함 금액</b> · 선택한 바닥재는 평당 <b>' + won(fo.unit) + '</b> (자재비+시공비 포함) 기준으로 계산됩니다.<br>※ 시중 실바닥 면적 단가와 달리 공급 평수 자동 연동 기준이며, 2027년 자재·시공 시세를 반영한 예상 금액입니다. 최종 금액은 현장 확인 후 확정됩니다.</p>';
       body += '<div class="optgroup"><span class="group-label">시공 범위</span><div class="opts" role="group" aria-label="바닥 시공 범위">' +
         chipBtn('floor', 'all', '전체 시공 (' + areaWord() + ' ' + state.area + '평 기준)', state.floorMode === 'all', 'floor-mode') +
         chipBtn('floor', 'part', '일부 공간만 시공 (가로×세로 입력)', state.floorMode === 'part', 'floor-mode') +
